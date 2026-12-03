@@ -38,11 +38,12 @@ export default async function SolicitarPropietarioPage() {
             Propietario
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            Solicita publicar tus trajes.
+            Conviértete en propietario.
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            Un superusuario revisará tus datos y tu cuenta. Mientras la
-            solicitud está pendiente, sigues usando la aplicación como cliente.
+            Tu cuenta ya está validada. Al guardar tus datos bancarios pasarás a
+            ser propietario y podrás publicar trajes. Los datos bancarios son
+            obligatorios para recibir transferencias.
           </p>
         </div>
         <Link
@@ -74,10 +75,10 @@ export default async function SolicitarPropietarioPage() {
             <CardTitle>Solicitud enviada</CardTitle>
           </CardHeader>
           <CardContent>
-            <Badge tone="warning">En revisión</Badge>
+            <Badge tone="warning">Solicitud pendiente</Badge>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Un superusuario revisará tus datos bancarios. Cuando apruebe la
-              solicitud, podrás publicar tus trajes.
+              Ya tienes una solicitud registrada. Si necesitas actualizarla,
+              contacta a un superusuario.
             </p>
             <LinkButton href="/panel" variant="outline" className="mt-5">
               Volver al panel

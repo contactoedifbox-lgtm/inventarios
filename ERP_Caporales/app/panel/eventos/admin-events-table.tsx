@@ -30,6 +30,7 @@ export type AdminEventRow = {
 type Action =
   | { type: "reject"; row: AdminEventRow }
   | { type: "archive"; row: AdminEventRow }
+  | { type: "edit"; row: AdminEventRow }
   | { type: "create" };
 
 const statusTones: Record<
@@ -97,6 +98,13 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
       setEndDate("");
       setDescription("");
     }
+    if (nextAction.type === "edit") {
+      setName(nextAction.row.name);
+      setPlace(nextAction.row.place);
+      setStartDate(nextAction.row.start_date);
+      setEndDate(nextAction.row.end_date);
+      setDescription(nextAction.row.description ?? "");
+    }
   }
 
   function closeAction() {
@@ -156,6 +164,23 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
           p_reason: reason.trim() || null,
         });
         if (rpcError) throw new Error(rpcError.message);
+      } else if (action.type === "edit") {
+        if (!name.trim() || !place.trim()) {
+          throw new Error("El nombre y el lugar son obligatorios.");
+        }
+        if (!startDate || !endDate || endDate < startDate) {
+          throw new Error("Las fechas del evento no son válidas.");
+        }
+        const { error: rpcError } = await supabase.rpc("update_event", {
+          p_event_id: action.row.id,
+          p_name: name.trim(),
+          p_place: place.trim(),
+          p_start_date: startDate,
+          p_end_date: endDate,
+          p_description: description.trim() || null,
+          p_reason: reason.trim() || null,
+        });
+        if (rpcError) throw new Error(rpcError.message);
       }
 
       closeAction();
@@ -174,6 +199,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
   function actionTitle(current: Action) {
     if (current.type === "reject") return "Rechazar evento";
     if (current.type === "archive") return "Archivar evento";
+    if (current.type === "edit") return "Editar evento";
     return "Crear evento";
   }
 
@@ -272,6 +298,15 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
                       <Button
                         size="sm"
                         variant="outline"
+                        onClick={() => openAction({ type: "edit", row })}
+                      >
+                        Editar
+                      </Button>
+                    )}
+                    {row.status !== "archivado" && (
+                      <Button
+                        size="sm"
+                        variant="outline"
                         onClick={() => openAction({ type: "archive", row })}
                       >
                         Archivar
@@ -305,8 +340,14 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
                 {actionTitle(action)}
               </h3>
 
-              {action.type === "create" ? (
+              {action.type === "create" || action.type === "edit" ? (
                 <>
+                  {action.type === "edit" && (
+                    <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                      Si cambias las fechas, los arriendos activos de este
+                      evento se desplazan y pueden resolverse conflictos.
+                    </p>
+                  )}
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="adminEventName">Nombre</Label>

@@ -15,7 +15,8 @@ Orden propuesto. Cada fase termina con pruebas de RLS y RPC de sus flujos críti
 - Datos bancarios para propietarios.
 - Pantalla de cuenta pendiente, validación y rechazo con motivo.
 - Pestaña Personal del superusuario, invitación de superusuarios, maestro único, MFA para administradores.
-- Criterio: registro con correo y Google, cuenta pendiente, validación, cambio de rol, revalidación al editar datos sensibles.
+- Tipo de cuenta (cliente o propietario) elegido por el usuario al registrarse y editable en Mi perfil; el superusuario valida la identidad y conserva un ajuste administrativo excepcional.
+- Criterio: registro con correo y Google, cuenta pendiente, validación, tipo de cuenta editable, revalidación al editar datos sensibles.
 
 ## Fase 2 — Eventos
 

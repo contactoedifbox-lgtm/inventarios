@@ -92,8 +92,8 @@ export function OwnerRequestForm({
         <form onSubmit={handleSubmit} className="space-y-5">
           <p className="text-sm leading-6 text-muted">
             Estos datos se muestran al cliente cuando tiene una transacción
-            activa contigo. El superusuario los revisará antes de habilitar tus
-            publicaciones.
+            activa contigo. Al guardarlos, tu cuenta pasará a propietario y
+            podrás publicar trajes.
           </p>
 
           <div className="grid gap-5 sm:grid-cols-2">

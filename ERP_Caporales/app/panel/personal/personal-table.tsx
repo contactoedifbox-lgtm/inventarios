@@ -403,7 +403,7 @@ export function PersonalTable({
 
                   <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-muted">Rol:</span>
+                      <span className="text-sm text-muted">Ajuste de rol:</span>
                       <Select
                         value={row.role}
                         disabled={roleLocked}

@@ -710,6 +710,7 @@ export type Database = {
           p_last_name: string
           p_phone: string
           p_request_owner?: boolean
+          p_role?: Database["public"]["Enums"]["user_role"] | null
           p_rut: string
         }
         Returns: undefined
@@ -785,6 +786,22 @@ export type Database = {
         Returns: undefined
       }
       rut_is_valid: { Args: { p_rut: string }; Returns: boolean }
+      update_event: {
+        Args: {
+          p_description?: string | null
+          p_end_date: string
+          p_event_id: string
+          p_name: string
+          p_place: string
+          p_reason?: string | null
+          p_start_date: string
+        }
+        Returns: undefined
+      }
+      update_my_account_type: {
+        Args: { p_role: Database["public"]["Enums"]["user_role"] }
+        Returns: undefined
+      }
     }
     Enums: {
       account_status:

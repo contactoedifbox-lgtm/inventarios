@@ -120,8 +120,9 @@ export default async function PersonalPage() {
           Personal.
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-          Valida cuentas, revisa carnets, cambia roles y bloquea cuentas cuando
-          sea necesario. Todas las acciones quedan auditadas.
+          Valida cuentas, revisa carnets y bloquea cuentas. El tipo de cuenta
+          (cliente o propietario) lo elige cada usuario en Mi perfil; aquí queda
+          un ajuste administrativo excepcional. Todas las acciones se auditan.
         </p>
       </div>
 

@@ -16,7 +16,9 @@ export function RegisterForm() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [wantsOwner, setWantsOwner] = useState(false);
+  const [accountKind, setAccountKind] = useState<"cliente" | "propietario">(
+    "cliente",
+  );
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -35,7 +37,7 @@ export function RegisterForm() {
         data: {
           first_name: firstName,
           last_name: lastName,
-          requested_role: wantsOwner ? "propietario" : "cliente",
+          account_type: accountKind,
         },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/panel`,
       },
@@ -158,21 +160,51 @@ export function RegisterForm() {
             />
           </div>
 
-          <label className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm">
-            <input
-              type="checkbox"
-              checked={wantsOwner}
-              onChange={(event) => setWantsOwner(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
-            />
-            <span>
-              <span className="font-semibold">Quiero publicar trajes</span>
-              <span className="mt-1 block text-muted">
-                Podrás arrendar o vender tus trajes después de que un
-                superusuario valide tu cuenta y tus datos bancarios.
-              </span>
-            </span>
-          </label>
+          <div className="space-y-3">
+            <p className="text-sm font-medium">Tipo de cuenta</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label
+                className={
+                  accountKind === "cliente"
+                    ? "cursor-pointer rounded-xl border-2 border-primary bg-primary/5 p-4 text-sm"
+                    : "cursor-pointer rounded-xl border border-border bg-background/60 p-4 text-sm"
+                }
+              >
+                <input
+                  type="radio"
+                  name="accountKind"
+                  value="cliente"
+                  checked={accountKind === "cliente"}
+                  onChange={() => setAccountKind("cliente")}
+                  className="mr-2 accent-[var(--primary)]"
+                />
+                <span className="font-semibold">Cliente</span>
+                <span className="mt-1 block text-muted">
+                  Quiero arrendar o comprar trajes.
+                </span>
+              </label>
+              <label
+                className={
+                  accountKind === "propietario"
+                    ? "cursor-pointer rounded-xl border-2 border-primary bg-primary/5 p-4 text-sm"
+                    : "cursor-pointer rounded-xl border border-border bg-background/60 p-4 text-sm"
+                }
+              >
+                <input
+                  type="radio"
+                  name="accountKind"
+                  value="propietario"
+                  checked={accountKind === "propietario"}
+                  onChange={() => setAccountKind("propietario")}
+                  className="mr-2 accent-[var(--primary)]"
+                />
+                <span className="font-semibold">Propietario</span>
+                <span className="mt-1 block text-muted">
+                  Quiero publicar mis trajes. Requiere datos bancarios.
+                </span>
+              </label>
+            </div>
+          </div>
 
           {error && (
             <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

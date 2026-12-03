@@ -69,8 +69,10 @@ export function OnboardingForm({
   const [rut, setRut] = useState(formatRut(profile.rut ?? ""));
   const [address, setAddress] = useState(profile.address ?? "");
   const [phone, setPhone] = useState(profile.phone ?? "");
-  const [requestOwner, setRequestOwner] = useState(
-    isOwner || profile.requested_role === "propietario",
+  const [accountKind, setAccountKind] = useState<"cliente" | "propietario">(
+    isOwner || profile.requested_role === "propietario"
+      ? "propietario"
+      : "cliente",
   );
   const [bankName, setBankName] = useState(payout?.bank_name ?? "");
   const [accountType, setAccountType] = useState(
@@ -92,8 +94,10 @@ export function OnboardingForm({
   const hasBankInput = [bankName, accountNumber, holderName, holderRut].some(
     (value) => value.trim() !== "",
   );
-  const needsBank = isSuperuser ? hasBankInput : isOwner || requestOwner;
-  const showBankFields = isSuperuser || isOwner || requestOwner;
+  const needsBank = isSuperuser
+    ? hasBankInput
+    : accountKind === "propietario";
+  const showBankFields = isSuperuser || accountKind === "propietario";
   const hasExistingImages = Boolean(identity?.front_path && identity?.back_path);
 
   async function uploadFile(file: File, side: "front" | "back") {
@@ -186,12 +190,13 @@ export function OnboardingForm({
         p_front_path: frontPath,
         p_back_path: backPath,
         p_consent: consent,
-        p_request_owner: isSuperuser ? false : requestOwner,
+        p_request_owner: !isSuperuser && accountKind === "propietario",
         p_bank_name: needsBank ? bankName.trim() : null,
         p_account_type: needsBank ? accountType : null,
         p_account_number: needsBank ? accountNumber.trim() : null,
         p_holder_name: needsBank ? holderName.trim() : null,
         p_holder_rut: needsBank ? holderRut : null,
+        p_role: isSuperuser ? null : accountKind,
       });
 
       if (rpcError) {
@@ -378,7 +383,7 @@ export function OnboardingForm({
             <CardTitle>
               {isSuperuser
                 ? "Datos bancarios para transferencias"
-                : "Cuenta de propietario"}
+                : "Tipo de cuenta y datos bancarios"}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
@@ -389,22 +394,55 @@ export function OnboardingForm({
                 Puedes dejarlos en blanco si no vas a publicar.
               </p>
             ) : (
-              <label className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm">
-                <input
-                  type="checkbox"
-                  checked={requestOwner}
-                  disabled={isOwner}
-                  onChange={(event) => setRequestOwner(event.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
-                />
-                <span>
-                  <span className="font-semibold">Quiero publicar trajes</span>
-                  <span className="mt-1 block text-muted">
-                    Un superusuario revisará tus datos. Mientras tanto puedes
-                    usar la cuenta como cliente.
-                  </span>
-                </span>
-              </label>
+              <div className="space-y-3">
+                <p className="text-sm leading-6 text-muted">
+                  Elige cómo usarás la cuenta. El superusuario valida tu
+                  identidad, no tu rol. Si eliges propietario, los datos
+                  bancarios son obligatorios para publicar.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label
+                    className={
+                      accountKind === "cliente"
+                        ? "cursor-pointer rounded-xl border-2 border-primary bg-primary/5 p-4 text-sm"
+                        : "cursor-pointer rounded-xl border border-border bg-background/60 p-4 text-sm"
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="accountKind"
+                      value="cliente"
+                      checked={accountKind === "cliente"}
+                      onChange={() => setAccountKind("cliente")}
+                      className="mr-2 accent-[var(--primary)]"
+                    />
+                    <span className="font-semibold">Cliente</span>
+                    <span className="mt-1 block text-muted">
+                      Quiero arrendar o comprar trajes.
+                    </span>
+                  </label>
+                  <label
+                    className={
+                      accountKind === "propietario"
+                        ? "cursor-pointer rounded-xl border-2 border-primary bg-primary/5 p-4 text-sm"
+                        : "cursor-pointer rounded-xl border border-border bg-background/60 p-4 text-sm"
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="accountKind"
+                      value="propietario"
+                      checked={accountKind === "propietario"}
+                      onChange={() => setAccountKind("propietario")}
+                      className="mr-2 accent-[var(--primary)]"
+                    />
+                    <span className="font-semibold">Propietario</span>
+                    <span className="mt-1 block text-muted">
+                      Quiero publicar mis trajes. Requiere datos bancarios.
+                    </span>
+                  </label>
+                </div>
+              </div>
             )}
 
             {showBankFields && (

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
+import { AccountTypeForm } from "./account-type-form";
 
 const roleLabel: Record<string, string> = {
   cliente: "Cliente",
@@ -111,6 +112,8 @@ export default async function PerfilPage() {
           </LinkButton>
         </CardContent>
       </Card>
+
+      <AccountTypeForm role={profile.role} hasPayout={Boolean(payout)} />
 
       <Card>
         <CardHeader>

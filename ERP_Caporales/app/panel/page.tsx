@@ -52,6 +52,12 @@ export default async function PanelPage() {
     .eq("id", user.id)
     .maybeSingle();
 
+  const { data: payout } = await supabase
+    .from("payout_accounts")
+    .select("owner_id")
+    .eq("owner_id", user.id)
+    .maybeSingle();
+
   if (!profile) {
     return (
       <Card>
@@ -190,8 +196,8 @@ export default async function PanelPage() {
             ) : (
               <>
                 <p className="text-sm leading-6 text-muted">
-                  Solicita el rol de propietario, registra tus datos de
-                  transferencia y espera la validación del superusuario.
+                  Registra tus datos de transferencia y pasa a propietario para
+                  publicar tus trajes. Los datos bancarios son obligatorios.
                 </p>
                 <LinkButton
                   href="/panel/solicitar-propietario"
@@ -202,6 +208,23 @@ export default async function PanelPage() {
                 </LinkButton>
               </>
             )}
+          </CardContent>
+        </Card>
+      )}
+
+      {profile.role === "propietario" && !payout && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Completa tus datos bancarios para publicar</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm leading-6 text-muted">
+              Para publicar trajes necesitas registrar tus datos de
+              transferencia. Sin ellos no podrás recibir pagos de clientes.
+            </p>
+            <LinkButton href="/panel/onboarding" className="mt-5">
+              Agregar datos bancarios
+            </LinkButton>
           </CardContent>
         </Card>
       )}
