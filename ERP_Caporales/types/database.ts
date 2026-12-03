@@ -653,9 +653,27 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_events: {
+        Row: {
+          description: string | null
+          end_date: string
+          id: string
+          name: string
+          place: string
+          start_date: string
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      approve_event: {
+        Args: { p_event_id: string; p_reason?: string | null }
+        Returns: undefined
+      }
+      archive_event: {
+        Args: { p_event_id: string; p_reason?: string | null }
+        Returns: undefined
+      }
       block_user: {
         Args: {
           p_block: boolean
@@ -696,6 +714,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      create_event_admin: {
+        Args: {
+          p_description?: string | null
+          p_end_date: string
+          p_name: string
+          p_place: string
+          p_reason?: string | null
+          p_start_date: string
+        }
+        Returns: string
+      }
+      create_event_request: {
+        Args: {
+          p_description?: string | null
+          p_end_date: string
+          p_name: string
+          p_place: string
+          p_start_date: string
+        }
+        Returns: string
+      }
       current_user_role: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
@@ -721,6 +760,10 @@ export type Database = {
           p_entity_type: string
           p_reason?: string
         }
+        Returns: undefined
+      }
+      reject_event: {
+        Args: { p_event_id: string; p_reason: string }
         Returns: undefined
       }
       request_owner_upgrade: {

@@ -27,7 +27,7 @@ function itemsForRole(
       { href: "/panel/solicitudes-recibidas", label: "Solicitudes recibidas", soon: true },
       { href: "/panel/arriendos", label: "Mis arriendos y ventas", soon: true },
       { href: "/panel/comisiones", label: "Comisiones", soon: true },
-      { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento", soon: true },
+      { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento" },
     ];
   }
 
@@ -35,7 +35,7 @@ function itemsForRole(
     return [
       ...common,
       { href: "/panel/personal", label: "Personal" },
-      { href: "/panel/eventos", label: "Eventos", soon: true },
+      { href: "/panel/eventos", label: "Eventos" },
       { href: "/panel/publicaciones", label: "Publicaciones", soon: true },
       { href: "/panel/transacciones", label: "Transacciones", soon: true },
       { href: "/panel/comisiones", label: "Comisiones", soon: true },
@@ -47,7 +47,7 @@ function itemsForRole(
     ...common,
     { href: "/panel/solicitudes", label: "Mis solicitudes", soon: true },
     { href: "/panel/arriendos", label: "Mis arriendos y compras", soon: true },
-    { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento", soon: true },
+    { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento" },
   ];
 }
 
