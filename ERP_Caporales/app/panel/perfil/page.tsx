@@ -27,6 +27,12 @@ export default async function PerfilPage() {
     .eq("id", user.id)
     .maybeSingle();
 
+  const { data: payout } = await supabase
+    .from("payout_accounts")
+    .select("bank_name,account_type,account_number,holder_name,holder_rut")
+    .eq("owner_id", user.id)
+    .maybeSingle();
+
   if (!profile) {
     return (
       <Card>
@@ -102,6 +108,61 @@ export default async function PerfilPage() {
           </p>
           <LinkButton href="/panel/onboarding" className="mt-5">
             Completar o actualizar datos
+          </LinkButton>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Datos bancarios para transferencias</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {payout ? (
+            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Banco
+                </dt>
+                <dd className="mt-1 text-sm">{payout.bank_name}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Tipo de cuenta
+                </dt>
+                <dd className="mt-1 text-sm">{payout.account_type}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Número de cuenta
+                </dt>
+                <dd className="mt-1 text-sm">
+                  {payout.account_number.length > 4
+                    ? `•••• ${payout.account_number.slice(-4)}`
+                    : payout.account_number}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Titular
+                </dt>
+                <dd className="mt-1 text-sm">
+                  {payout.holder_name} · {payout.holder_rut}
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="text-sm leading-6 text-muted">
+              Aún no tienes datos bancarios. Agrégalos si vas a publicar trajes
+              y recibir transferencias de clientes.
+            </p>
+          )}
+
+          <p className="mt-5 text-sm leading-6 text-muted">
+            Estos datos se muestran al cliente solo cuando tiene una transacción
+            activa contigo.
+          </p>
+          <LinkButton href="/panel/onboarding" variant="outline" className="mt-5">
+            {payout ? "Actualizar datos bancarios" : "Agregar datos bancarios"}
           </LinkButton>
         </CardContent>
       </Card>

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { createClient } from "@/lib/supabase/client";
+import { formatPhone, normalizePhone } from "@/lib/phone";
 import { formatRut, isValidRut } from "@/lib/rut";
 
 export type OnboardingProfile = {
@@ -88,7 +89,11 @@ export function OnboardingForm({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const needsBank = !isSuperuser && (isOwner || requestOwner);
+  const hasBankInput = [bankName, accountNumber, holderName, holderRut].some(
+    (value) => value.trim() !== "",
+  );
+  const needsBank = isSuperuser ? hasBankInput : isOwner || requestOwner;
+  const showBankFields = isSuperuser || isOwner || requestOwner;
   const hasExistingImages = Boolean(identity?.front_path && identity?.back_path);
 
   async function uploadFile(file: File, side: "front" | "back") {
@@ -110,6 +115,8 @@ export function OnboardingForm({
     event.preventDefault();
     setError(null);
 
+    const normalizedPhone = normalizePhone(phone);
+
     if (!firstName.trim() || !lastName.trim()) {
       setError("Nombre y apellidos son obligatorios.");
       return;
@@ -122,8 +129,10 @@ export function OnboardingForm({
       setError("Ingresa una dirección válida.");
       return;
     }
-    if (phone.replace(/[^0-9+]/g, "").length < 8) {
-      setError("Ingresa un teléfono válido.");
+    if (!normalizedPhone) {
+      setError(
+        "Ingresa un teléfono chileno válido. Puedes escribirlo como +56 9 5728 4814, 957284814 o 57284814.",
+      );
       return;
     }
     if (!consent) {
@@ -173,7 +182,7 @@ export function OnboardingForm({
         p_last_name: lastName.trim(),
         p_rut: rut,
         p_address: address.trim(),
-        p_phone: phone.trim(),
+        p_phone: normalizedPhone,
         p_front_path: frontPath,
         p_back_path: backPath,
         p_consent: consent,
@@ -287,10 +296,15 @@ export function OnboardingForm({
                 id="phone"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
-                placeholder="+56 9 1234 5678"
+                onBlur={() => setPhone(formatPhone(phone))}
+                placeholder="+56 9 5728 4814"
                 autoComplete="tel"
                 required
               />
+              <p className="mt-1.5 text-xs text-muted">
+                Aceptamos +56 9 5728 4814, 56957284814, 957284814 o 57284814.
+                Se guardará como +56 9 5728 4814.
+              </p>
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="address">Dirección</Label>
@@ -359,12 +373,22 @@ export function OnboardingForm({
           </CardContent>
         </Card>
 
-        {!isSuperuser && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Cuenta de propietario</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-5">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {isSuperuser
+                ? "Datos bancarios para transferencias"
+                : "Cuenta de propietario"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            {isSuperuser ? (
+              <p className="text-sm leading-6 text-muted">
+                Los superusuarios están exentos de comisión, pero necesitan
+                estos datos para recibir transferencias si publican trajes.
+                Puedes dejarlos en blanco si no vas a publicar.
+              </p>
+            ) : (
               <label className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm">
                 <input
                   type="checkbox"
@@ -381,70 +405,70 @@ export function OnboardingForm({
                   </span>
                 </span>
               </label>
+            )}
 
-              {needsBank && (
-                <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="bankName">Banco</Label>
-                    <Input
-                      id="bankName"
-                      value={bankName}
-                      onChange={(event) => setBankName(event.target.value)}
-                      placeholder="Banco Estado"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="accountType">Tipo de cuenta</Label>
-                    <Select
-                      id="accountType"
-                      value={accountType}
-                      onChange={(event) => setAccountType(event.target.value)}
-                    >
-                      {accountTypes.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="accountNumber">Número de cuenta</Label>
-                    <Input
-                      id="accountNumber"
-                      value={accountNumber}
-                      onChange={(event) => setAccountNumber(event.target.value)}
-                      placeholder="12345678"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="holderName">Titular de la cuenta</Label>
-                    <Input
-                      id="holderName"
-                      value={holderName}
-                      onChange={(event) => setHolderName(event.target.value)}
-                      placeholder="Nombre completo"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="holderRut">RUT del titular</Label>
-                    <Input
-                      id="holderRut"
-                      value={holderRut}
-                      onChange={(event) =>
-                        setHolderRut(formatRut(event.target.value))
-                      }
-                      placeholder="12.345.678-5"
-                      required
-                    />
-                  </div>
+            {showBankFields && (
+              <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="bankName">Banco</Label>
+                  <Input
+                    id="bankName"
+                    value={bankName}
+                    onChange={(event) => setBankName(event.target.value)}
+                    placeholder="Banco Estado"
+                    required={!isSuperuser}
+                  />
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        )}
+                <div>
+                  <Label htmlFor="accountType">Tipo de cuenta</Label>
+                  <Select
+                    id="accountType"
+                    value={accountType}
+                    onChange={(event) => setAccountType(event.target.value)}
+                  >
+                    {accountTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="accountNumber">Número de cuenta</Label>
+                  <Input
+                    id="accountNumber"
+                    value={accountNumber}
+                    onChange={(event) => setAccountNumber(event.target.value)}
+                    placeholder="12345678"
+                    required={!isSuperuser}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="holderName">Titular de la cuenta</Label>
+                  <Input
+                    id="holderName"
+                    value={holderName}
+                    onChange={(event) => setHolderName(event.target.value)}
+                    placeholder="Nombre completo"
+                    required={!isSuperuser}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="holderRut">RUT del titular</Label>
+                  <Input
+                    id="holderRut"
+                    value={holderRut}
+                    onChange={(event) =>
+                      setHolderRut(formatRut(event.target.value))
+                    }
+                    placeholder="12.345.678-5"
+                    required={!isSuperuser}
+                  />
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>
