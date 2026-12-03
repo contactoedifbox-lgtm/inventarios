@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 
@@ -95,10 +96,13 @@ export default async function PerfilPage() {
           </div>
 
           <p className="mt-5 text-sm leading-6 text-muted">
-            La edición de datos, la carga del carnet y la actualización de los
-            datos bancarios se habilitan en la Fase 1. Todo cambio de RUT,
-            carnet o datos bancarios obligará a revalidar la cuenta.
+            Puedes actualizar tus datos, cargar tu carnet y registrar tus datos
+            bancarios. Todo cambio de RUT, carnet o datos bancarios obligará a
+            revalidar la cuenta.
           </p>
+          <LinkButton href="/panel/onboarding" className="mt-5">
+            Completar o actualizar datos
+          </LinkButton>
         </CardContent>
       </Card>
     </div>

@@ -399,8 +399,10 @@ export type Database = {
           phone: string | null
           privacy_version: string | null
           rejection_reason: string | null
+          requested_role: Database["public"]["Enums"]["user_role"] | null
           role: Database["public"]["Enums"]["user_role"]
           rut: string | null
+          onboarding_completed_at: string | null
           status: Database["public"]["Enums"]["account_status"]
           terms_version: string | null
           unblocked_at: string | null
@@ -422,8 +424,10 @@ export type Database = {
           phone?: string | null
           privacy_version?: string | null
           rejection_reason?: string | null
+          requested_role?: Database["public"]["Enums"]["user_role"] | null
           role?: Database["public"]["Enums"]["user_role"]
           rut?: string | null
+          onboarding_completed_at?: string | null
           status?: Database["public"]["Enums"]["account_status"]
           terms_version?: string | null
           unblocked_at?: string | null
@@ -445,8 +449,10 @@ export type Database = {
           phone?: string | null
           privacy_version?: string | null
           rejection_reason?: string | null
+          requested_role?: Database["public"]["Enums"]["user_role"] | null
           role?: Database["public"]["Enums"]["user_role"]
           rut?: string | null
+          onboarding_completed_at?: string | null
           status?: Database["public"]["Enums"]["account_status"]
           terms_version?: string | null
           unblocked_at?: string | null
@@ -650,10 +656,45 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      block_user: {
+        Args: {
+          p_block: boolean
+          p_profile_id: string
+          p_reason?: string | null
+        }
+        Returns: undefined
+      }
       bootstrap_master: { Args: { p_email: string }; Returns: undefined }
       can_manage_payment_proof: {
         Args: { p_transaction_id: string }
         Returns: boolean
+      }
+      change_user_role: {
+        Args: {
+          p_profile_id: string
+          p_role: Database["public"]["Enums"]["user_role"]
+          p_reason?: string | null
+        }
+        Returns: undefined
+      }
+      complete_onboarding: {
+        Args: {
+          p_account_number?: string | null
+          p_account_type?: string | null
+          p_address: string
+          p_back_path: string
+          p_bank_name?: string | null
+          p_consent: boolean
+          p_first_name: string
+          p_front_path: string
+          p_holder_name?: string | null
+          p_holder_rut?: string | null
+          p_last_name: string
+          p_phone: string
+          p_request_owner?: boolean
+          p_rut: string
+        }
+        Returns: undefined
       }
       current_user_role: {
         Args: Record<PropertyKey, never>
@@ -682,6 +723,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      request_owner_upgrade: {
+        Args: {
+          p_account_number: string
+          p_account_type: string
+          p_bank_name: string
+          p_holder_name: string
+          p_holder_rut: string
+        }
+        Returns: undefined
+      }
+      review_identity_document: {
+        Args: {
+          p_approve: boolean
+          p_profile_id: string
+          p_reason?: string | null
+        }
+        Returns: undefined
+      }
+      rut_is_valid: { Args: { p_rut: string }; Returns: boolean }
     }
     Enums: {
       account_status:

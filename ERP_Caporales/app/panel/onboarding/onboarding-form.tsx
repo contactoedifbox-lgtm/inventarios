@@ -1,0 +1,490 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { createClient } from "@/lib/supabase/client";
+import { formatRut, isValidRut } from "@/lib/rut";
+
+export type OnboardingProfile = {
+  first_name: string | null;
+  last_name: string | null;
+  rut: string | null;
+  address: string | null;
+  phone: string | null;
+  role: "cliente" | "propietario" | "superusuario";
+  status: string;
+  requested_role: string | null;
+  consent_at: string | null;
+  onboarding_completed_at: string | null;
+};
+
+export type OnboardingIdentity = {
+  front_path: string;
+  back_path: string;
+  status: string;
+  rejection_reason: string | null;
+} | null;
+
+export type OnboardingPayout = {
+  bank_name: string;
+  account_type: string;
+  account_number: string;
+  holder_name: string;
+  holder_rut: string;
+} | null;
+
+const accountTypes = [
+  "Cuenta RUT",
+  "Cuenta Corriente",
+  "Cuenta de Ahorro",
+  "Cuenta Vista",
+];
+
+export function OnboardingForm({
+  userId,
+  profile,
+  identity,
+  payout,
+}: {
+  userId: string;
+  profile: OnboardingProfile;
+  identity: OnboardingIdentity;
+  payout: OnboardingPayout;
+}) {
+  const router = useRouter();
+  const [supabase] = useState(() => createClient());
+  const isSuperuser = profile.role === "superusuario";
+  const isOwner = profile.role === "propietario";
+
+  const [firstName, setFirstName] = useState(profile.first_name ?? "");
+  const [lastName, setLastName] = useState(profile.last_name ?? "");
+  const [rut, setRut] = useState(formatRut(profile.rut ?? ""));
+  const [address, setAddress] = useState(profile.address ?? "");
+  const [phone, setPhone] = useState(profile.phone ?? "");
+  const [requestOwner, setRequestOwner] = useState(
+    isOwner || profile.requested_role === "propietario",
+  );
+  const [bankName, setBankName] = useState(payout?.bank_name ?? "");
+  const [accountType, setAccountType] = useState(
+    payout?.account_type ?? accountTypes[0],
+  );
+  const [accountNumber, setAccountNumber] = useState(
+    payout?.account_number ?? "",
+  );
+  const [holderName, setHolderName] = useState(payout?.holder_name ?? "");
+  const [holderRut, setHolderRut] = useState(
+    formatRut(payout?.holder_rut ?? ""),
+  );
+  const [consent, setConsent] = useState(Boolean(profile.consent_at));
+  const [frontFile, setFrontFile] = useState<File | null>(null);
+  const [backFile, setBackFile] = useState<File | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const needsBank = !isSuperuser && (isOwner || requestOwner);
+  const hasExistingImages = Boolean(identity?.front_path && identity?.back_path);
+
+  async function uploadFile(file: File, side: "front" | "back") {
+    const extension = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+    const path = `${userId}/${side}-${Date.now()}.${extension}`;
+
+    const { data, error: uploadError } = await supabase.storage
+      .from("identity-documents")
+      .upload(path, file, { contentType: file.type, upsert: false });
+
+    if (uploadError) {
+      throw new Error(`No se pudo subir el carnet (${side}): ${uploadError.message}`);
+    }
+
+    return data.path;
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+
+    if (!firstName.trim() || !lastName.trim()) {
+      setError("Nombre y apellidos son obligatorios.");
+      return;
+    }
+    if (!isValidRut(rut)) {
+      setError("El RUT no es válido. Revísalo antes de continuar.");
+      return;
+    }
+    if (address.trim().length < 5) {
+      setError("Ingresa una dirección válida.");
+      return;
+    }
+    if (phone.replace(/[^0-9+]/g, "").length < 8) {
+      setError("Ingresa un teléfono válido.");
+      return;
+    }
+    if (!consent) {
+      setError("Debes aceptar los términos y el tratamiento de datos.");
+      return;
+    }
+    if (!frontFile && !identity?.front_path) {
+      setError("Debes adjuntar el carnet por el frente.");
+      return;
+    }
+    if (!backFile && !identity?.back_path) {
+      setError("Debes adjuntar el carnet por el reverso.");
+      return;
+    }
+    if (needsBank) {
+      if (
+        !bankName.trim() ||
+        !accountNumber.trim() ||
+        !holderName.trim() ||
+        !holderRut.trim()
+      ) {
+        setError("Completa todos los datos bancarios.");
+        return;
+      }
+      if (!isValidRut(holderRut)) {
+        setError("El RUT del titular bancario no es válido.");
+        return;
+      }
+    }
+
+    setLoading(true);
+
+    try {
+      const frontPath = frontFile
+        ? await uploadFile(frontFile, "front")
+        : identity?.front_path;
+      const backPath = backFile
+        ? await uploadFile(backFile, "back")
+        : identity?.back_path;
+
+      if (!frontPath || !backPath) {
+        throw new Error("Faltan las imágenes del carnet.");
+      }
+
+      const { error: rpcError } = await supabase.rpc("complete_onboarding", {
+        p_first_name: firstName.trim(),
+        p_last_name: lastName.trim(),
+        p_rut: rut,
+        p_address: address.trim(),
+        p_phone: phone.trim(),
+        p_front_path: frontPath,
+        p_back_path: backPath,
+        p_consent: consent,
+        p_request_owner: isSuperuser ? false : requestOwner,
+        p_bank_name: needsBank ? bankName.trim() : null,
+        p_account_type: needsBank ? accountType : null,
+        p_account_number: needsBank ? accountNumber.trim() : null,
+        p_holder_name: needsBank ? holderName.trim() : null,
+        p_holder_rut: needsBank ? holderRut : null,
+      });
+
+      if (rpcError) {
+        throw new Error(rpcError.message);
+      }
+
+      router.push("/panel");
+      router.refresh();
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "No se pudieron guardar tus datos.",
+      );
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Onboarding
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Completa tus datos.
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            Necesitamos validar tu identidad antes de que puedas reservar,
+            arrendar, comprar o publicar trajes.
+          </p>
+        </div>
+        <Link
+          href="/panel"
+          className="text-sm font-semibold text-primary hover:text-primary-dark"
+        >
+          ← Volver al panel
+        </Link>
+      </div>
+
+      {profile.status === "validado" && !isSuperuser && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Tu cuenta ya está validada. Si cambias tu RUT, tu carnet o tus datos
+          bancarios, volverá a revisión.
+        </div>
+      )}
+
+      {identity?.status === "rechazado" && identity.rejection_reason && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          Carnet rechazado: {identity.rejection_reason}
+        </div>
+      )}
+
+      {isSuperuser && (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          Tu cuenta es de superusuario. Los cambios de datos no pasan por la
+          revisión de carnet.
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Datos personales</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="firstName">Nombre</Label>
+              <Input
+                id="firstName"
+                value={firstName}
+                onChange={(event) => setFirstName(event.target.value)}
+                autoComplete="given-name"
+                required
+              />
+            </div>
+            <div>
+              <Label htmlFor="lastName">Apellidos</Label>
+              <Input
+                id="lastName"
+                value={lastName}
+                onChange={(event) => setLastName(event.target.value)}
+                autoComplete="family-name"
+                required
+              />
+            </div>
+            <div>
+              <Label htmlFor="rut">RUT</Label>
+              <Input
+                id="rut"
+                value={rut}
+                onChange={(event) => setRut(formatRut(event.target.value))}
+                placeholder="12.345.678-5"
+                inputMode="text"
+                required
+              />
+            </div>
+            <div>
+              <Label htmlFor="phone">Teléfono</Label>
+              <Input
+                id="phone"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                placeholder="+56 9 1234 5678"
+                autoComplete="tel"
+                required
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <Label htmlFor="address">Dirección</Label>
+              <Input
+                id="address"
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+                placeholder="Calle, número, comuna"
+                autoComplete="street-address"
+                required
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Carnet de identidad</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <p className="text-sm leading-6 text-muted">
+              Sube una foto legible del carnet por ambos lados. Las imágenes son
+              privadas: solo tú y los superusuarios pueden verlas.
+            </p>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="frontFile">Carnet por el frente</Label>
+                <input
+                  id="frontFile"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  onChange={(event) =>
+                    setFrontFile(event.target.files?.[0] ?? null)
+                  }
+                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-900"
+                />
+                {identity?.front_path && !frontFile && (
+                  <p className="mt-2 text-xs text-emerald-700">
+                    Ya hay un frente cargado; se mantendrá si no subes uno nuevo.
+                  </p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="backFile">Carnet por el reverso</Label>
+                <input
+                  id="backFile"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  onChange={(event) =>
+                    setBackFile(event.target.files?.[0] ?? null)
+                  }
+                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-900"
+                />
+                {identity?.back_path && !backFile && (
+                  <p className="mt-2 text-xs text-emerald-700">
+                    Ya hay un reverso cargado; se mantendrá si no subes uno nuevo.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {hasExistingImages && (
+              <Badge tone="success">Carnet cargado previamente</Badge>
+            )}
+          </CardContent>
+        </Card>
+
+        {!isSuperuser && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Cuenta de propietario</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              <label className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm">
+                <input
+                  type="checkbox"
+                  checked={requestOwner}
+                  disabled={isOwner}
+                  onChange={(event) => setRequestOwner(event.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
+                />
+                <span>
+                  <span className="font-semibold">Quiero publicar trajes</span>
+                  <span className="mt-1 block text-muted">
+                    Un superusuario revisará tus datos. Mientras tanto puedes
+                    usar la cuenta como cliente.
+                  </span>
+                </span>
+              </label>
+
+              {needsBank && (
+                <div className="grid gap-5 border-t border-border pt-5 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="bankName">Banco</Label>
+                    <Input
+                      id="bankName"
+                      value={bankName}
+                      onChange={(event) => setBankName(event.target.value)}
+                      placeholder="Banco Estado"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="accountType">Tipo de cuenta</Label>
+                    <Select
+                      id="accountType"
+                      value={accountType}
+                      onChange={(event) => setAccountType(event.target.value)}
+                    >
+                      {accountTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                  <div>
+                    <Label htmlFor="accountNumber">Número de cuenta</Label>
+                    <Input
+                      id="accountNumber"
+                      value={accountNumber}
+                      onChange={(event) => setAccountNumber(event.target.value)}
+                      placeholder="12345678"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="holderName">Titular de la cuenta</Label>
+                    <Input
+                      id="holderName"
+                      value={holderName}
+                      onChange={(event) => setHolderName(event.target.value)}
+                      placeholder="Nombre completo"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="holderRut">RUT del titular</Label>
+                    <Input
+                      id="holderRut"
+                      value={holderRut}
+                      onChange={(event) =>
+                        setHolderRut(formatRut(event.target.value))
+                      }
+                      placeholder="12.345.678-5"
+                      required
+                    />
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Consentimiento</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
+                required
+              />
+              <span className="leading-6 text-muted">
+                Declaro que mis datos son correctos y acepto que sean revisados
+                por un superusuario para validar mi cuenta. Entiendo que los
+                datos del carnet y bancarios son privados y se usan solo para
+                este proceso.
+              </span>
+            </label>
+          </CardContent>
+        </Card>
+
+        {error && (
+          <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted">
+            Los datos marcados como obligatorios son necesarios para validar la
+            cuenta.
+          </p>
+          <Button type="submit" disabled={loading}>
+            {loading ? "Guardando…" : "Enviar datos a revisión"}
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}

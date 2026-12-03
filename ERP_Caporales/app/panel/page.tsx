@@ -47,7 +47,7 @@ export default async function PanelPage() {
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "first_name,last_name,email,role,is_master,status,rut,address,phone,rejection_reason,block_reason,validated_at,created_at",
+      "first_name,last_name,email,role,is_master,status,rut,address,phone,requested_role,rejection_reason,block_reason,validated_at,created_at",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -148,8 +148,8 @@ export default async function PanelPage() {
                 </ul>
               </>
             )}
-            <LinkButton href="/panel/perfil" variant="outline" className="mt-5">
-              Ver mi perfil
+            <LinkButton href="/panel/onboarding" variant="outline" className="mt-5">
+              Completar o actualizar datos
             </LinkButton>
           </CardContent>
         </Card>
@@ -171,6 +171,40 @@ export default async function PanelPage() {
           </CardContent>
         </Card>
       </div>
+
+      {profile.role === "cliente" && (
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {profile.requested_role === "propietario"
+                ? "Solicitud de propietario en revisión"
+                : "¿Quieres publicar tus trajes?"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {profile.requested_role === "propietario" ? (
+              <p className="text-sm leading-6 text-muted">
+                Un superusuario revisará tus datos bancarios. Cuando apruebe la
+                solicitud, tu cuenta pasará a propietario y podrás publicar.
+              </p>
+            ) : (
+              <>
+                <p className="text-sm leading-6 text-muted">
+                  Solicita el rol de propietario, registra tus datos de
+                  transferencia y espera la validación del superusuario.
+                </p>
+                <LinkButton
+                  href="/panel/solicitar-propietario"
+                  variant="outline"
+                  className="mt-5"
+                >
+                  Solicitar ser propietario
+                </LinkButton>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {profile.role === "propietario" && (
         <Card>

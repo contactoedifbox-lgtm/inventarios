@@ -16,6 +16,7 @@ export function RegisterForm() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [wantsOwner, setWantsOwner] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,7 +32,11 @@ export function RegisterForm() {
       email,
       password,
       options: {
-        data: { first_name: firstName, last_name: lastName },
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+          requested_role: wantsOwner ? "propietario" : "cliente",
+        },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/panel`,
       },
     });
@@ -152,6 +157,22 @@ export function RegisterForm() {
               placeholder="Mínimo 8 caracteres"
             />
           </div>
+
+          <label className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-4 text-sm">
+            <input
+              type="checkbox"
+              checked={wantsOwner}
+              onChange={(event) => setWantsOwner(event.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-[var(--primary)]"
+            />
+            <span>
+              <span className="font-semibold">Quiero publicar trajes</span>
+              <span className="mt-1 block text-muted">
+                Podrás arrendar o vender tus trajes después de que un
+                superusuario valide tu cuenta y tus datos bancarios.
+              </span>
+            </span>
+          </label>
 
           {error && (
             <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

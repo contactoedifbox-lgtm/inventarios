@@ -8,10 +8,16 @@ export const metadata: Metadata = {
   title: "Mi panel",
 };
 
-function itemsForRole(role: string | undefined): PanelNavItem[] {
+function itemsForRole(
+  role: string | undefined,
+  status: string | undefined,
+): PanelNavItem[] {
   const common: PanelNavItem[] = [
     { href: "/panel", label: "Inicio" },
     { href: "/panel/perfil", label: "Mi perfil" },
+    ...(status && status !== "validado"
+      ? [{ href: "/panel/onboarding", label: "Completar datos" }]
+      : []),
   ];
 
   if (role === "propietario") {
@@ -28,7 +34,7 @@ function itemsForRole(role: string | undefined): PanelNavItem[] {
   if (role === "superusuario") {
     return [
       ...common,
-      { href: "/panel/personal", label: "Personal", soon: true },
+      { href: "/panel/personal", label: "Personal" },
       { href: "/panel/eventos", label: "Eventos", soon: true },
       { href: "/panel/publicaciones", label: "Publicaciones", soon: true },
       { href: "/panel/transacciones", label: "Transacciones", soon: true },
@@ -93,7 +99,7 @@ export default async function PanelLayout({
           </div>
 
           <div className="pt-4">
-            <PanelNav items={itemsForRole(profile?.role)} />
+            <PanelNav items={itemsForRole(profile?.role, profile?.status)} />
           </div>
         </div>
       </aside>
