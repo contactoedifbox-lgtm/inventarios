@@ -653,6 +653,33 @@ export type Database = {
       }
     }
     Views: {
+      public_costumes: {
+        Row: {
+          accessories: Json
+          category: Database["public"]["Enums"]["costume_category"]
+          condition: string | null
+          created_at: string
+          description: string | null
+          event_ids: string[]
+          grouping: string
+          id: string
+          images: Json
+          includes_bells: boolean
+          is_for_rent: boolean
+          is_for_sale: boolean
+          rating_avg: number | null
+          rating_count: number
+          rental_price: number
+          rental_status: Database["public"]["Enums"]["rental_status"]
+          sale_delivery_date: string | null
+          sale_price: number | null
+          sale_status: Database["public"]["Enums"]["sale_status"]
+          shoe_size: number
+          suit_size: Database["public"]["Enums"]["suit_size"]
+          year: number
+        }
+        Relationships: []
+      }
       public_events: {
         Row: {
           description: string | null
@@ -666,6 +693,7 @@ export type Database = {
       }
     }
     Functions: {
+      archive_costume: { Args: { p_id: string }; Returns: undefined }
       approve_event: {
         Args: { p_event_id: string; p_reason?: string | null }
         Returns: undefined
@@ -736,6 +764,28 @@ export type Database = {
         }
         Returns: string
       }
+      create_costume: {
+        Args: {
+          p_accessories: Json
+          p_category: Database["public"]["Enums"]["costume_category"]
+          p_condition: string | null
+          p_description: string | null
+          p_event_ids: string[]
+          p_grouping: string
+          p_id: string
+          p_image_paths: string[]
+          p_includes_bells: boolean
+          p_is_for_rent: boolean
+          p_is_for_sale: boolean
+          p_rental_price: number
+          p_sale_delivery_date: string | null
+          p_sale_price: number | null
+          p_shoe_size: number
+          p_suit_size: Database["public"]["Enums"]["suit_size"]
+          p_year: number
+        }
+        Returns: undefined
+      }
       current_user_role: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
@@ -786,6 +836,28 @@ export type Database = {
         Returns: undefined
       }
       rut_is_valid: { Args: { p_rut: string }; Returns: boolean }
+      update_costume: {
+        Args: {
+          p_accessories: Json
+          p_category: Database["public"]["Enums"]["costume_category"]
+          p_condition: string | null
+          p_description: string | null
+          p_event_ids?: string[] | null
+          p_grouping: string
+          p_id: string
+          p_image_paths?: string[] | null
+          p_includes_bells: boolean
+          p_is_for_rent: boolean
+          p_is_for_sale: boolean
+          p_rental_price: number
+          p_sale_delivery_date: string | null
+          p_sale_price: number | null
+          p_shoe_size: number
+          p_suit_size: Database["public"]["Enums"]["suit_size"]
+          p_year: number
+        }
+        Returns: undefined
+      }
       update_event: {
         Args: {
           p_description?: string | null
@@ -800,6 +872,81 @@ export type Database = {
       }
       update_my_account_type: {
         Args: { p_role: Database["public"]["Enums"]["user_role"] }
+        Returns: undefined
+      }
+      apply_no_return_penalty: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
+      approve_transaction: {
+        Args: { p_delivery_date?: string | null; p_transaction_id: string }
+        Returns: undefined
+      }
+      attach_payment_proof: {
+        Args: { p_proof_path: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      cancel_transaction: {
+        Args: { p_reason: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      confirm_balance_payment: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
+      confirm_receipt: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
+      confirm_return: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
+      create_transaction: {
+        Args: {
+          p_costume_id: string
+          p_delivery_date?: string | null
+          p_event_id?: string | null
+          p_kind: Database["public"]["Enums"]["transaction_kind"]
+          p_modality: Database["public"]["Enums"]["transaction_modality"]
+          p_return_date?: string | null
+        }
+        Returns: string
+      }
+      mark_all_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      mark_commission_paid: {
+        Args: { p_debt_id: string; p_reference?: string | null }
+        Returns: undefined
+      }
+      mark_delivered: {
+        Args: { p_transaction_id: string }
+        Returns: undefined
+      }
+      mark_notification_read: {
+        Args: { p_notification_id: string }
+        Returns: undefined
+      }
+      rate_transaction: {
+        Args: {
+          p_no_return?: boolean
+          p_scores: Json
+          p_transaction_id: string
+        }
+        Returns: undefined
+      }
+      reject_transaction: {
+        Args: { p_reason: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      report_no_return: {
+        Args: { p_reason: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      submit_balance_payment: {
+        Args: { p_proof_path: string; p_transaction_id: string }
         Returns: undefined
       }
     }

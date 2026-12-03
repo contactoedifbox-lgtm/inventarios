@@ -76,5 +76,7 @@ npm run typecheck
 
 ## Estado
 
-- Fase 0 completada: estructura, Auth, migraciones, RLS, Storage y panel base.
-- Fases 1 a 8: ver `docs/plan-implementacion.md` e issues del repositorio.
+- Fases 0 a 7 implementadas como MVP: fundaciones, cuentas y KYC, eventos, trajes y catálogo, transacciones y comprobantes, comisiones, no devolución, calificaciones y notificaciones.
+- Fase 8 parcial: cabeceras de seguridad y documentos legales preliminares.
+- Pendientes conocidos: MFA e invitación de superusuarios por correo, reasignación automática en conflictos de reprogramación, carrito multi-traje y contrato/expediente imprimible.
+- Ver `docs/plan-implementacion.md` e issues del repositorio.

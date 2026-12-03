@@ -15,6 +15,7 @@ function itemsForRole(
   const common: PanelNavItem[] = [
     { href: "/panel", label: "Inicio" },
     { href: "/panel/perfil", label: "Mi perfil" },
+    { href: "/panel/notificaciones", label: "Notificaciones" },
     ...(status && status !== "validado"
       ? [{ href: "/panel/onboarding", label: "Completar datos" }]
       : []),
@@ -23,10 +24,10 @@ function itemsForRole(
   if (role === "propietario") {
     return [
       ...common,
-      { href: "/panel/trajes", label: "Mis trajes", soon: true },
-      { href: "/panel/solicitudes-recibidas", label: "Solicitudes recibidas", soon: true },
-      { href: "/panel/arriendos", label: "Mis arriendos y ventas", soon: true },
-      { href: "/panel/comisiones", label: "Comisiones", soon: true },
+      { href: "/panel/trajes", label: "Mis trajes" },
+      { href: "/panel/solicitudes-recibidas", label: "Solicitudes recibidas" },
+      { href: "/panel/arriendos", label: "Mis arriendos y ventas" },
+      { href: "/panel/comisiones", label: "Comisiones" },
       { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento" },
     ];
   }
@@ -36,17 +37,17 @@ function itemsForRole(
       ...common,
       { href: "/panel/personal", label: "Personal" },
       { href: "/panel/eventos", label: "Eventos" },
-      { href: "/panel/publicaciones", label: "Publicaciones", soon: true },
-      { href: "/panel/transacciones", label: "Transacciones", soon: true },
-      { href: "/panel/comisiones", label: "Comisiones", soon: true },
-      { href: "/panel/auditoria", label: "Auditoría", soon: true },
+      { href: "/panel/publicaciones", label: "Publicaciones" },
+      { href: "/panel/transacciones", label: "Transacciones" },
+      { href: "/panel/comisiones", label: "Comisiones" },
+      { href: "/panel/auditoria", label: "Auditoría" },
     ];
   }
 
   return [
     ...common,
-    { href: "/panel/solicitudes", label: "Mis solicitudes", soon: true },
-    { href: "/panel/arriendos", label: "Mis arriendos y compras", soon: true },
+    { href: "/panel/solicitudes", label: "Mis solicitudes" },
+    { href: "/panel/arriendos", label: "Mis arriendos y compras" },
     { href: "/panel/solicitudes-evento", label: "Mis solicitudes de evento" },
   ];
 }

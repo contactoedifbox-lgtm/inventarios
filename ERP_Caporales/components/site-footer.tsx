@@ -59,7 +59,14 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} Caporales. Hecho en Chile.</p>
-          <p>Términos y privacidad disponibles antes del lanzamiento.</p>
+          <div className="flex gap-4">
+            <Link href="/legal/terminos" className="hover:text-foreground">
+              Términos
+            </Link>
+            <Link href="/legal/privacidad" className="hover:text-foreground">
+              Privacidad
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
