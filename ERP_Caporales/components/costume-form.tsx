@@ -62,7 +62,7 @@ export function CostumeForm({
   initial?: CostumeInitial | null;
 }) {
   const router = useRouter();
-  const { openImage } = useImageViewer();
+  const { openImages } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [costumeId] = useState(() => initial?.id ?? crypto.randomUUID());
 
@@ -100,6 +100,14 @@ export function CostumeForm({
 
   const warmi = category === "warmi";
   const totalImageCount = existingImages.length + newFiles.length;
+  const existingGallery = existingImages
+    .map((path) => publicImageUrl(path))
+    .filter((url): url is string => Boolean(url))
+    .map((src, index) => ({
+      src,
+      alt: `Imagen del traje ${index + 1}`,
+      title: `Imagen del traje ${index + 1}`,
+    }));
 
   function addFiles(fileList: FileList | null) {
     const incoming = Array.from(fileList ?? []);
@@ -594,13 +602,7 @@ export function CostumeForm({
                     {url && (
                       <button
                         type="button"
-                        onClick={() =>
-                          openImage({
-                            src: url,
-                            alt: "Imagen del traje",
-                            title: "Imagen del traje",
-                          })
-                        }
+                        onClick={() => openImages(existingGallery, index)}
                         className="h-full w-full"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}

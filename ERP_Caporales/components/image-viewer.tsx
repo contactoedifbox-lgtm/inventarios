@@ -8,15 +8,23 @@ import {
   useState,
 } from "react";
 
-export type ImageViewerItem = {
+export type ImageViewerImage = {
   src: string;
   alt?: string;
   title?: string;
   kind?: "image" | "pdf";
 };
 
+export type ImageViewerItem = ImageViewerImage;
+
+type ViewerState = {
+  images: ImageViewerImage[];
+  index: number;
+};
+
 type ImageViewerContextValue = {
-  openImage: (item: ImageViewerItem) => void;
+  openImage: (item: ImageViewerImage) => void;
+  openImages: (images: ImageViewerImage[], index?: number) => void;
   closeImage: () => void;
 };
 
@@ -37,21 +45,58 @@ export function ImageViewerProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [item, setItem] = useState<ImageViewerItem | null>(null);
+  const [viewer, setViewer] = useState<ViewerState | null>(null);
 
-  const openImage = useCallback((nextItem: ImageViewerItem) => {
-    setItem(nextItem);
+  const openImage = useCallback((item: ImageViewerImage) => {
+    setViewer({ images: [item], index: 0 });
   }, []);
 
+  const openImages = useCallback(
+    (images: ImageViewerImage[], index = 0) => {
+      if (images.length === 0) return;
+      setViewer({
+        images,
+        index: Math.min(Math.max(index, 0), images.length - 1),
+      });
+    },
+    [],
+  );
+
   const closeImage = useCallback(() => {
-    setItem(null);
+    setViewer(null);
+  }, []);
+
+  const nextImage = useCallback(() => {
+    setViewer((current) =>
+      current
+        ? {
+            ...current,
+            index: (current.index + 1) % current.images.length,
+          }
+        : current,
+    );
+  }, []);
+
+  const previousImage = useCallback(() => {
+    setViewer((current) =>
+      current
+        ? {
+            ...current,
+            index:
+              (current.index - 1 + current.images.length) %
+              current.images.length,
+          }
+        : current,
+    );
   }, []);
 
   useEffect(() => {
-    if (!item) return;
+    if (!viewer) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") closeImage();
+      if (event.key === "ArrowRight") nextImage();
+      if (event.key === "ArrowLeft") previousImage();
     }
 
     document.addEventListener("keydown", onKeyDown);
@@ -61,17 +106,20 @@ export function ImageViewerProvider({
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
-  }, [item, closeImage]);
+  }, [viewer, closeImage, nextImage, previousImage]);
+
+  const current = viewer ? viewer.images[viewer.index] : null;
+  const hasMultiple = Boolean(viewer && viewer.images.length > 1);
 
   return (
-    <ImageViewerContext.Provider value={{ openImage, closeImage }}>
+    <ImageViewerContext.Provider value={{ openImage, openImages, closeImage }}>
       {children}
 
-      {item && (
+      {viewer && current && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={item.title ?? "Vista previa"}
+          aria-label={current.title ?? "Vista previa"}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-950/80 p-4"
           onClick={closeImage}
         >
@@ -80,31 +128,87 @@ export function ImageViewerProvider({
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-4 py-3">
-              <p className="truncate text-sm font-semibold text-stone-900">
-                {item.title ?? "Vista previa"}
-              </p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-stone-900">
+                  {current.title ?? current.alt ?? "Vista previa"}
+                </p>
+                {hasMultiple && (
+                  <p className="text-xs text-stone-500">
+                    {viewer.index + 1} de {viewer.images.length}
+                  </p>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={closeImage}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-lg text-stone-700 hover:bg-stone-200"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-lg text-stone-700 hover:bg-stone-200"
                 aria-label="Cerrar"
               >
                 ×
               </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 items-center justify-center bg-stone-950 p-2 sm:p-4">
-              {item.kind === "pdf" ? (
+            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-stone-950 p-2 sm:p-4">
+              {hasMultiple && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      previousImage();
+                    }}
+                    className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-stone-900 sm:left-4"
+                    aria-label="Imagen anterior"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-6 w-6"
+                      aria-hidden="true"
+                    >
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      nextImage();
+                    }}
+                    className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-stone-900 sm:right-4"
+                    aria-label="Imagen siguiente"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-6 w-6"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </button>
+                </>
+              )}
+
+              {current.kind === "pdf" ? (
                 <iframe
-                  src={item.src}
-                  title={item.title ?? "Documento"}
+                  src={current.src}
+                  title={current.title ?? "Documento"}
                   className="h-[78vh] w-full rounded-lg bg-white"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={item.src}
-                  alt={item.alt ?? item.title ?? "Imagen"}
+                  src={current.src}
+                  alt={current.alt ?? current.title ?? "Imagen"}
                   className="max-h-[78vh] max-w-full object-contain"
                 />
               )}

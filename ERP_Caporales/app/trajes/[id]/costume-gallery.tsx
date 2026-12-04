@@ -10,7 +10,12 @@ export function CostumeGallery({
   images: string[];
   alt: string;
 }) {
-  const { openImage } = useImageViewer();
+  const { openImages } = useImageViewer();
+  const gallery = images.map((src, index) => ({
+    src,
+    alt: `${alt} · imagen ${index + 1}`,
+    title: `${alt} · imagen ${index + 1}`,
+  }));
 
   if (images.length === 0) {
     return (
@@ -24,7 +29,7 @@ export function CostumeGallery({
     <div className="space-y-4">
       <button
         type="button"
-        onClick={() => openImage({ src: images[0], alt, title: alt })}
+        onClick={() => openImages(gallery, 0)}
         className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl2 border border-border bg-stone-100"
         aria-label={`Abrir imagen de ${alt}`}
       >
@@ -44,13 +49,7 @@ export function CostumeGallery({
             <button
               key={url}
               type="button"
-              onClick={() =>
-                openImage({
-                  src: url,
-                  alt: `${alt} · imagen ${index + 2}`,
-                  title: alt,
-                })
-              }
+              onClick={() => openImages(gallery, index + 1)}
               className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
               aria-label={`Abrir imagen ${index + 2} de ${alt}`}
             >

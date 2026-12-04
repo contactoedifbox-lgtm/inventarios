@@ -94,7 +94,7 @@ export function PersonalTable({
   isMaster: boolean;
 }) {
   const router = useRouter();
-  const { openImage } = useImageViewer();
+  const { openImages } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [filter, setFilter] = useState("todos");
   const [action, setAction] = useState<Action | null>(null);
@@ -250,6 +250,29 @@ export function PersonalTable({
               isSelf ||
               row.is_master ||
               (row.role === "superusuario" && !isMaster);
+            const identityImages = row.identity
+              ? [
+                  row.identity.frontUrl
+                    ? {
+                        src: row.identity.frontUrl,
+                        alt: `Carnet frente · ${fullName(row)}`,
+                        title: `Carnet frente · ${fullName(row)}`,
+                      }
+                    : null,
+                  row.identity.backUrl
+                    ? {
+                        src: row.identity.backUrl,
+                        alt: `Carnet reverso · ${fullName(row)}`,
+                        title: `Carnet reverso · ${fullName(row)}`,
+                      }
+                    : null,
+                ].filter(
+                  (
+                    item,
+                  ): item is { src: string; alt: string; title: string } =>
+                    Boolean(item),
+                )
+              : [];
 
             return (
               <Card key={row.id}>
@@ -377,13 +400,7 @@ export function PersonalTable({
                           {row.identity.frontUrl && (
                             <button
                               type="button"
-                              onClick={() =>
-                                openImage({
-                                  src: row.identity?.frontUrl as string,
-                                  alt: `Carnet frente · ${fullName(row)}`,
-                                  title: `Carnet frente · ${fullName(row)}`,
-                                })
-                              }
+                              onClick={() => openImages(identityImages, 0)}
                               className="font-semibold text-primary"
                             >
                               Ver frente
@@ -392,13 +409,7 @@ export function PersonalTable({
                           {row.identity.backUrl && (
                             <button
                               type="button"
-                              onClick={() =>
-                                openImage({
-                                  src: row.identity?.backUrl as string,
-                                  alt: `Carnet reverso · ${fullName(row)}`,
-                                  title: `Carnet reverso · ${fullName(row)}`,
-                                })
-                              }
+                              onClick={() => openImages(identityImages, 1)}
                               className="font-semibold text-primary"
                             >
                               Ver reverso

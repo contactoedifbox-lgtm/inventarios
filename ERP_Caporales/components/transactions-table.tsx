@@ -168,7 +168,7 @@ export function TransactionsTable({
   userId: string;
 }) {
   const router = useRouter();
-  const { openImage } = useImageViewer();
+  const { openImages } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -380,30 +380,38 @@ export function TransactionsTable({
               <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 {row.payments
                   .filter((payment) => payment.proofUrl)
-                  .map((payment) => {
-                    const proofUrl = payment.proofUrl as string;
-                    const isPdf = proofUrl
-                      .split("?")[0]
-                      .toLowerCase()
-                      .endsWith(".pdf");
-
+                  .map((payment, proofIndex) => {
                     return (
                       <Button
                         key={payment.id}
                         type="button"
                         variant="outline"
                         size="sm"
-                        onClick={() =>
-                          openImage({
-                            src: proofUrl,
-                            title:
-                              payment.kind === "saldo"
-                                ? "Comprobante de saldo"
-                                : "Comprobante de transferencia",
-                            alt: "Comprobante de transferencia",
-                            kind: isPdf ? "pdf" : "image",
-                          })
-                        }
+                        onClick={() => {
+                          const proofImages = row.payments
+                            .filter((item) => item.proofUrl)
+                            .map((item) => {
+                              const url = item.proofUrl as string;
+                              const isPdf = url
+                                .split("?")[0]
+                                .toLowerCase()
+                                .endsWith(".pdf");
+
+                              return {
+                                src: url,
+                                alt: "Comprobante de transferencia",
+                                title:
+                                  item.kind === "saldo"
+                                    ? "Comprobante de saldo"
+                                    : "Comprobante de transferencia",
+                                kind: (isPdf ? "pdf" : "image") as
+                                  | "pdf"
+                                  | "image",
+                              };
+                            });
+
+                          openImages(proofImages, proofIndex);
+                        }}
                       >
                         {payment.kind === "saldo"
                           ? "Ver comprobante de saldo"

@@ -66,6 +66,17 @@ export function CostumeCard({
 }) {
   const images = imagePaths(costume.images);
   const primary = publicImageUrl(images[0]);
+  const gallery = images
+    .map((path, index) => {
+      const url = publicImageUrl(path);
+      if (!url) return null;
+      const label = `${categoryLabels[costume.category] ?? costume.category} ${costume.grouping} · imagen ${index + 1}`;
+      return { src: url, alt: label, title: label };
+    })
+    .filter(
+      (item): item is { src: string; alt: string; title: string } =>
+        Boolean(item),
+    );
   const status =
     mode === "arriendo" ? costume.rental_status : costume.sale_status;
   const price =
@@ -81,6 +92,7 @@ export function CostumeCard({
             title={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
             className="h-56 w-full"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            gallery={gallery}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-4xl text-stone-400">

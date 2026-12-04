@@ -10,19 +10,31 @@ export function ClickableImage({
   title,
   className,
   sizes,
+  gallery,
 }: {
   src: string;
   alt: string;
   title?: string;
   className?: string;
   sizes?: string;
+  gallery?: { src: string; alt: string; title?: string }[];
 }) {
-  const { openImage } = useImageViewer();
+  const { openImage, openImages } = useImageViewer();
+
+  function handleClick() {
+    if (gallery && gallery.length > 1) {
+      const index = gallery.findIndex((item) => item.src === src);
+      openImages(gallery, index >= 0 ? index : 0);
+      return;
+    }
+
+    openImage({ src, alt, title: title ?? alt });
+  }
 
   return (
     <button
       type="button"
-      onClick={() => openImage({ src, alt, title: title ?? alt })}
+      onClick={handleClick}
       className={cn("relative block overflow-hidden", className)}
       aria-label={`Abrir ${title ?? alt}`}
     >
