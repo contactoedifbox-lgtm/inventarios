@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -89,12 +89,41 @@ export function CostumeForm({
   const [selectedEvents, setSelectedEvents] = useState<string[]>(
     initial?.event_ids ?? [],
   );
-  const [existingImages] = useState(initial?.image_paths ?? []);
+  const [existingImages, setExistingImages] = useState(
+    initial?.image_paths ?? [],
+  );
   const [newFiles, setNewFiles] = useState<File[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const warmi = category === "warmi";
+  const totalImageCount = existingImages.length + newFiles.length;
+
+  function addFiles(fileList: FileList | null) {
+    const incoming = Array.from(fileList ?? []);
+    if (incoming.length === 0) return;
+
+    const available = 6 - totalImageCount;
+    if (available <= 0) {
+      setError("Ya tienes el máximo de 6 imágenes.");
+      return;
+    }
+
+    setNewFiles((current) => [...current, ...incoming].slice(0, 6 - existingImages.length));
+    if (incoming.length > available) {
+      setError("Solo puedes tener hasta 6 imágenes en total.");
+    }
+  }
+
+  function removeNewFile(index: number) {
+    setNewFiles((current) => current.filter((_, itemIndex) => itemIndex !== index));
+  }
+
+  function removeExistingImage(index: number) {
+    setExistingImages((current) =>
+      current.filter((_, itemIndex) => itemIndex !== index),
+    );
+  }
 
   function changeCategory(next: "macho" | "machona" | "warmi") {
     setCategory(next);
@@ -168,8 +197,7 @@ export function CostumeForm({
       }
     }
 
-    const totalImages = newFiles.length > 0 ? newFiles.length : existingImages.length;
-    if (totalImages < 3 || totalImages > 6) {
+    if (totalImageCount < 3 || totalImageCount > 6) {
       setError("Debes tener entre 3 y 6 imágenes del traje.");
       return;
     }
@@ -221,7 +249,7 @@ export function CostumeForm({
           p_is_for_sale: isForSale,
           p_sale_delivery_date: isForSale ? saleDate : null,
           p_event_ids: selectedEvents,
-          p_image_paths: uploadedPaths,
+          p_image_paths: [...existingImages, ...(uploadedPaths ?? [])],
         });
         if (rpcError) throw new Error(rpcError.message);
       }
@@ -537,13 +565,28 @@ export function CostumeForm({
             catálogo.
           </p>
 
-          {existingImages.length > 0 && (
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-medium">{totalImageCount} de 6 imágenes</p>
+            <p
+              className={
+                totalImageCount >= 3
+                  ? "text-xs font-medium text-emerald-700"
+                  : "text-xs font-medium text-amber-700"
+              }
+            >
+              {totalImageCount >= 3
+                ? "Mínimo cumplido"
+                : `Faltan ${3 - totalImageCount}`}
+            </p>
+          </div>
+
+          {totalImageCount > 0 && (
             <div className="grid grid-cols-3 gap-3">
-              {existingImages.map((path) => {
+              {existingImages.map((path, index) => {
                 const url = publicImageUrl(path);
                 return (
                   <div
-                    key={path}
+                    key={`existing-${path}`}
                     className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
                   >
                     {url && (
@@ -554,27 +597,50 @@ export function CostumeForm({
                         className="h-full w-full object-cover"
                       />
                     )}
+                    <button
+                      type="button"
+                      onClick={() => removeExistingImage(index)}
+                      className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+                      aria-label="Quitar imagen"
+                    >
+                      ×
+                    </button>
                   </div>
                 );
               })}
+
+              {newFiles.map((file, index) => (
+                <NewFilePreview
+                  key={`new-${file.name}-${file.lastModified}-${index}`}
+                  file={file}
+                  onRemove={() => removeNewFile(index)}
+                />
+              ))}
             </div>
           )}
 
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/avif"
-            multiple
-            onChange={(event) =>
-              setNewFiles(Array.from(event.target.files ?? []))
-            }
-            className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-900"
-          />
-          {newFiles.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3">
+            <label
+              htmlFor="newImages"
+              className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background"
+            >
+              Agregar imágenes
+            </label>
+            <input
+              id="newImages"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              multiple
+              onChange={(event) => {
+                addFiles(event.target.files);
+                event.target.value = "";
+              }}
+              className="hidden"
+            />
             <p className="text-xs text-muted">
-              {newFiles.length} imagen(es) seleccionada(s). Reemplazarán a las
-              actuales.
+              Puedes agregarlas una por una. Máximo 6.
             </p>
-          )}
+          </div>
         </CardContent>
       </Card>
 
@@ -594,5 +660,38 @@ export function CostumeForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+function NewFilePreview({
+  file,
+  onRemove,
+}: {
+  file: File;
+  onRemove: () => void;
+}) {
+  const [url, setUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const objectUrl = URL.createObjectURL(file);
+    setUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [file]);
+
+  return (
+    <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100">
+      {url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt={file.name} className="h-full w-full object-cover" />
+      )}
+      <button
+        type="button"
+        onClick={onRemove}
+        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+        aria-label="Quitar imagen"
+      >
+        ×
+      </button>
+    </div>
   );
 }
