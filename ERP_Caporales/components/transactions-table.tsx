@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/client";
 import { formatCLP, formatDate } from "@/lib/utils";
 
@@ -341,19 +342,6 @@ export function TransactionsTable({
                       <li key={payment.id}>
                         {payment.kind} · {formatCLP(payment.amount)} ·{" "}
                         <span className="font-medium text-foreground">{payment.status}</span>
-                        {payment.proofUrl && (
-                          <>
-                            {" · "}
-                            <a
-                              href={payment.proofUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="font-semibold text-primary"
-                            >
-                              comprobante
-                            </a>
-                          </>
-                        )}
                       </li>
                     ))}
                   </ul>
@@ -389,6 +377,22 @@ export function TransactionsTable({
               )}
 
               <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                {row.payments
+                  .filter((payment) => payment.proofUrl)
+                  .map((payment) => (
+                    <LinkButton
+                      key={payment.id}
+                      href={payment.proofUrl as string}
+                      target="_blank"
+                      rel="noreferrer"
+                      variant="outline"
+                      size="sm"
+                    >
+                      {payment.kind === "saldo"
+                        ? "Ver comprobante de saldo"
+                        : "Ver comprobante"}
+                    </LinkButton>
+                  ))}
                 {role === "cliente" && row.status === "solicitada" && !initialPayment?.proofUrl && (
                   <ProofUploader transactionId={row.id} mode="initial" onDone={refresh} />
                 )}
