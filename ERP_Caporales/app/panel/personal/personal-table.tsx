@@ -269,6 +269,24 @@ export function PersonalTable({
                     </div>
 
                     <div className="flex flex-wrap gap-2">
+                      {row.requested_role &&
+                        row.requested_role !== row.role &&
+                        !isSelf &&
+                        !row.is_master && (
+                          <Button
+                            size="sm"
+                            onClick={() =>
+                              openAction({
+                                type: "role",
+                                row,
+                                role: row.requested_role as string,
+                              })
+                            }
+                          >
+                            Aplicar solicitud:{" "}
+                            {roleLabels[row.requested_role] ?? row.requested_role}
+                          </Button>
+                        )}
                       {row.status === "pendiente" && row.identity && (
                         <>
                           <Button
@@ -396,6 +414,13 @@ export function PersonalTable({
                       ) : (
                         <p className="mt-2 text-sm text-muted">
                           Sin datos bancarios.
+                        </p>
+                      )}
+                      {row.requested_role === "propietario" && !row.payout && (
+                        <p className="mt-1 text-xs text-amber-700">
+                          Solicitó ser propietario, pero aún no tiene datos
+                          bancarios. El cambio será rechazado hasta que los
+                          agregue.
                         </p>
                       )}
                     </div>

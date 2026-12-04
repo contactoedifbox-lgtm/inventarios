@@ -104,7 +104,9 @@ export default async function PersonalPage() {
   });
 
   const pending = rows.filter((row) => row.status === "pendiente").length;
+  const clients = rows.filter((row) => row.role === "cliente").length;
   const owners = rows.filter((row) => row.role === "propietario").length;
+  const superusers = rows.filter((row) => row.role === "superusuario").length;
   const blocked = rows.filter((row) => row.status === "bloqueado").length;
   const requests = rows.filter(
     (row) => row.requested_role === "propietario",
@@ -126,10 +128,12 @@ export default async function PersonalPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[
           ["Pendientes", pending],
+          ["Clientes", clients],
           ["Propietarios", owners],
+          ["Superusuarios", superusers],
           ["Bloqueados", blocked],
           ["Solicitudes", requests],
         ].map(([label, value]) => (
