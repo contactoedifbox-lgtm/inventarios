@@ -90,7 +90,7 @@ export function RegisterForm() {
           de registrarte completarás tus datos y el superusuario validará tu
           cuenta.
         </p>
-        <div className="mt-10 space-y-4 border-l-2 border-gold/40 pl-6 text-sm text-muted">
+        <div className="mt-10 space-y-4 border-l-2 border-accent/40 pl-6 text-sm text-muted">
           <p>1. Crea tu cuenta con correo o Google.</p>
           <p>2. Completa tus datos personales y adjunta tu carnet.</p>
           <p>3. Espera la validación del superusuario.</p>
@@ -207,12 +207,12 @@ export function RegisterForm() {
           </div>
 
           {error && (
-            <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
               {error}
             </p>
           )}
           {message && (
-            <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <p className="rounded-xl border border-success/25 bg-success-soft px-4 py-3 text-sm text-success-foreground">
               {message}
             </p>
           )}

@@ -19,7 +19,7 @@ export function CostumeGallery({
 
   if (images.length === 0) {
     return (
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl2 border border-border bg-stone-100 text-5xl text-stone-400">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl2 border border-border bg-surface-muted text-5xl text-muted">
         ✦
       </div>
     );
@@ -30,7 +30,7 @@ export function CostumeGallery({
       <button
         type="button"
         onClick={() => openImages(gallery, 0)}
-        className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl2 border border-border bg-stone-100"
+        className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl2 border border-border bg-surface-muted"
         aria-label={`Abrir imagen de ${alt}`}
       >
         <Image
@@ -50,7 +50,7 @@ export function CostumeGallery({
               key={url}
               type="button"
               onClick={() => openImages(gallery, index + 1)}
-              className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
+              className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-muted"
               aria-label={`Abrir imagen ${index + 2} de ${alt}`}
             >
               <Image

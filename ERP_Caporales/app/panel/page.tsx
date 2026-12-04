@@ -110,13 +110,13 @@ export default async function PanelPage() {
           <p className="text-sm leading-6 text-muted">{status.body}</p>
 
           {profile.status === "rechazado" && profile.rejection_reason && (
-            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="mt-4 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
               Motivo: {profile.rejection_reason}
             </p>
           )}
 
           {profile.status === "bloqueado" && profile.block_reason && (
-            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="mt-4 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
               Motivo: {profile.block_reason}
             </p>
           )}

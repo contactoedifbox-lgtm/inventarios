@@ -6,12 +6,12 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary-dark shadow-sm",
+    "bg-primary text-primary-foreground shadow-[inset_0_-2px_0_0_var(--accent)] hover:bg-primary-hover active:bg-primary-active",
   secondary:
-    "bg-gold-soft text-foreground hover:bg-gold/30 border border-gold/30",
+    "border border-primary/15 bg-primary/[0.08] text-primary backdrop-blur-md hover:bg-primary/[0.12]",
   outline:
-    "border border-border bg-transparent text-foreground hover:bg-surface",
-  ghost: "bg-transparent text-foreground hover:bg-surface",
+    "border border-border bg-surface text-foreground hover:bg-surface-muted",
+  ghost: "bg-transparent text-primary hover:bg-primary/[0.06]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -21,7 +21,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
 
 export function buttonVariants({
   variant = "primary",

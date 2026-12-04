@@ -82,7 +82,7 @@ export default async function PublicacionesPage() {
 
             return (
               <Card key={costume.id} className="overflow-hidden">
-                <div className="relative h-40 bg-stone-100">
+                <div className="relative h-40 bg-surface-muted">
                   {imageUrl ? (
                     <ClickableImage
                       src={imageUrl}
@@ -92,7 +92,7 @@ export default async function PublicacionesPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-3xl text-stone-400">
+                    <div className="flex h-full items-center justify-center text-3xl text-muted">
                       ✦
                     </div>
                   )}

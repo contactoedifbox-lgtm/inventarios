@@ -39,7 +39,7 @@ export function CommissionActions({ debtId }: { debtId: string }) {
       <Button size="sm" onClick={markPaid} disabled={loading}>
         {loading ? "Guardando…" : "Marcar pagada"}
       </Button>
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }

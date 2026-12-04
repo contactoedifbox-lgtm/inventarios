@@ -120,20 +120,20 @@ export function ImageViewerProvider({
           role="dialog"
           aria-modal="true"
           aria-label={current.title ?? "Vista previa"}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-950/80 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-primary/70 p-4 backdrop-blur-sm"
           onClick={closeImage}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl2 bg-white shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl2 bg-surface shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-stone-200 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-stone-900">
+                <p className="truncate text-sm font-semibold text-foreground">
                   {current.title ?? current.alt ?? "Vista previa"}
                 </p>
                 {hasMultiple && (
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-muted">
                     {viewer.index + 1} de {viewer.images.length}
                   </p>
                 )}
@@ -141,14 +141,14 @@ export function ImageViewerProvider({
               <button
                 type="button"
                 onClick={closeImage}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-lg text-stone-700 hover:bg-stone-200"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-lg text-foreground hover:bg-surface-muted"
                 aria-label="Cerrar"
               >
                 ×
               </button>
             </div>
 
-            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-stone-950 p-2 sm:p-4">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center bg-primary-active p-2 sm:p-4">
               {hasMultiple && (
                 <>
                   <button
@@ -157,7 +157,7 @@ export function ImageViewerProvider({
                       event.stopPropagation();
                       previousImage();
                     }}
-                    className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-stone-900 sm:left-4"
+                    className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white transition-colors hover:bg-primary-active sm:left-4"
                     aria-label="Imagen anterior"
                   >
                     <svg
@@ -179,7 +179,7 @@ export function ImageViewerProvider({
                       event.stopPropagation();
                       nextImage();
                     }}
-                    className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-white transition-colors hover:bg-stone-900 sm:right-4"
+                    className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white transition-colors hover:bg-primary-active sm:right-4"
                     aria-label="Imagen siguiente"
                   >
                     <svg
@@ -202,7 +202,7 @@ export function ImageViewerProvider({
                 <iframe
                   src={current.src}
                   title={current.title ?? "Documento"}
-                  className="h-[78vh] w-full rounded-lg bg-white"
+                  className="h-[78vh] w-full rounded-lg bg-surface"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element

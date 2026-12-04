@@ -537,7 +537,7 @@ export function CostumeForm({
             Elige los eventos aprobados para los que este traje está disponible.
           </p>
           {events.length === 0 ? (
-            <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-primary">
               No hay eventos aprobados. Solicita o espera la aprobación de un
               evento antes de publicar para arriendo.
             </p>
@@ -580,8 +580,8 @@ export function CostumeForm({
             <p
               className={
                 totalImageCount >= 3
-                  ? "text-xs font-medium text-emerald-700"
-                  : "text-xs font-medium text-amber-700"
+                  ? "text-xs font-medium text-success-foreground"
+                  : "text-xs font-medium text-primary"
               }
             >
               {totalImageCount >= 3
@@ -597,7 +597,7 @@ export function CostumeForm({
                 return (
                   <div
                     key={`existing-${path}`}
-                    className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
+                    className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-muted"
                   >
                     {url && (
                       <button
@@ -616,7 +616,7 @@ export function CostumeForm({
                     <button
                       type="button"
                       onClick={() => removeExistingImage(index)}
-                      className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+                      className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-primary/70 text-sm text-white"
                       aria-label="Quitar imagen"
                     >
                       ×
@@ -661,7 +661,7 @@ export function CostumeForm({
       </Card>
 
       {error && (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -696,7 +696,7 @@ function NewFilePreview({
   }, [file]);
 
   return (
-    <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100">
+    <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-muted">
       {url && (
         <button
           type="button"
@@ -716,7 +716,7 @@ function NewFilePreview({
       <button
         type="button"
         onClick={onRemove}
-        className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+        className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-primary/70 text-sm text-white"
         aria-label="Quitar imagen"
       >
         ×

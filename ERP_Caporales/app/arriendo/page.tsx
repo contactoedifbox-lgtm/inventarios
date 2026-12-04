@@ -69,7 +69,7 @@ export default async function ArriendoPage({
           <select
             name="categoria"
             defaultValue={params.categoria ?? ""}
-            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm"
+            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/30"
           >
             <option value="">Todas las categorías</option>
             {categories.map((category) => (
@@ -81,7 +81,7 @@ export default async function ArriendoPage({
           <select
             name="talla"
             defaultValue={params.talla ?? ""}
-            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm"
+            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/30"
           >
             <option value="">Todas las tallas</option>
             {suitSizes.map((size) => (
@@ -93,7 +93,7 @@ export default async function ArriendoPage({
           <select
             name="evento"
             defaultValue={params.evento ?? ""}
-            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm"
+            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/30"
           >
             <option value="">Todos los eventos</option>
             {(events ?? []).map((event) => (
@@ -108,11 +108,11 @@ export default async function ArriendoPage({
             min={1}
             defaultValue={params.precioMax ?? ""}
             placeholder="Precio máximo"
-            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm"
+            className="h-11 rounded-xl border border-border bg-surface px-3 text-sm outline-none transition-colors duration-150 focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
           <button
             type="submit"
-            className="h-11 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-dark"
+            className="h-11 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-[inset_0_-2px_0_0_var(--accent)] transition-colors hover:bg-primary-hover"
           >
             Filtrar
           </button>
@@ -128,7 +128,7 @@ export default async function ArriendoPage({
         {!costumes || costumes.length === 0 ? (
           <Card className="mt-6">
             <CardContent className="flex flex-col items-center justify-center px-6 py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-soft text-2xl">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-2xl">
                 ✦
               </span>
               <h2 className="mt-5 font-display text-2xl font-semibold">

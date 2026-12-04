@@ -113,7 +113,7 @@ export function AccountTypeForm({
         </div>
 
         {needsBank && (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-primary">
             Para ser propietario primero necesitas datos bancarios.{" "}
             <Link
               href="/panel/solicitar-propietario"
@@ -126,7 +126,7 @@ export function AccountTypeForm({
         )}
 
         {error && (
-          <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
           </p>
         )}

@@ -37,7 +37,7 @@ export function CostumeActions({ costumeId }: { costumeId: string }) {
       <Button size="sm" variant="outline" onClick={archive} disabled={loading}>
         {loading ? "Archivando…" : "Archivar"}
       </Button>
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }

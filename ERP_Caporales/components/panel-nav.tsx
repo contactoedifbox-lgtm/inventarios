@@ -37,8 +37,8 @@ export function PanelNav({ items }: { items: PanelNavItem[] }) {
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
                   active
-                    ? "bg-white/15 text-white"
-                    : "bg-gold-soft text-amber-900",
+                    ? "bg-surface/15 text-white"
+                    : "bg-accent-soft text-primary",
                 )}
               >
                 Pronto

@@ -84,7 +84,7 @@ export function CostumeCard({
 
   return (
     <Card className="h-full overflow-hidden transition-transform duration-200 hover:-translate-y-1">
-      <div className="relative h-56 bg-gradient-to-br from-stone-200 via-stone-100 to-gold-soft">
+      <div className="relative h-56 bg-gradient-to-br from-surface-muted via-background to-gold-soft">
         {primary ? (
           <ClickableImage
             src={primary}
@@ -95,7 +95,7 @@ export function CostumeCard({
             gallery={gallery}
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-4xl text-stone-400">
+          <div className="flex h-full items-center justify-center text-4xl text-muted">
             ✦
           </div>
         )}

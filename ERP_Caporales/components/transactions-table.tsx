@@ -146,7 +146,7 @@ function ProofUploader({
         type="file"
         accept="image/jpeg,image/png,image/webp,application/pdf"
         onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-        className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2 text-xs text-muted file:mr-2 file:rounded-full file:border-0 file:bg-gold-soft file:px-2.5 file:py-1 file:text-[11px] file:font-semibold file:text-amber-900"
+        className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2 text-xs text-muted file:mr-2 file:rounded-full file:border-0 file:bg-accent-soft file:px-2.5 file:py-1 file:text-[11px] file:font-semibold file:text-primary"
       />
       <Button size="sm" onClick={upload} disabled={loading}>
         {loading
@@ -155,7 +155,7 @@ function ProofUploader({
             ? "Subir comprobante"
             : "Enviar comprobante de saldo"}
       </Button>
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }
@@ -277,7 +277,7 @@ export function TransactionsTable({
   return (
     <div className="space-y-4">
       {error && (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -367,12 +367,12 @@ export function TransactionsTable({
               </div>
 
               {row.rejection_reason && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                   Motivo: {row.rejection_reason}
                 </p>
               )}
               {row.cancellation_reason && (
-                <p className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-700">
+                <p className="rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground">
                   Cancelación: {row.cancellation_reason}
                 </p>
               )}
@@ -527,7 +527,7 @@ export function TransactionsTable({
       })}
 
       {rating && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/55 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md">
             <CardContent className="space-y-4 p-6">
               <CardTitle>
@@ -582,7 +582,7 @@ export function TransactionsTable({
               )}
 
               {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                   {error}
                 </p>
               )}

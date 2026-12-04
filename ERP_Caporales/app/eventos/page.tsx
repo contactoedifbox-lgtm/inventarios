@@ -48,7 +48,7 @@ export default async function EventosPage() {
         {!events || events.length === 0 ? (
           <Card className="mt-8">
             <CardContent className="flex flex-col items-center justify-center px-6 py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-soft text-2xl">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-2xl">
                 ✦
               </span>
               <h3 className="mt-5 font-display text-2xl font-semibold">
@@ -67,7 +67,7 @@ export default async function EventosPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <Card key={event.id} className="overflow-hidden">
-                <div className="relative h-32 bg-gradient-to-br from-red-900/90 to-amber-800/80 p-6 text-white">
+                <div className="relative h-32 bg-gradient-to-br from-primary to-primary-dark p-6 text-white">
                   <div className="absolute inset-0 opacity-15 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px)] [background-size:18px_18px]" />
                   <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
                     Evento aprobado

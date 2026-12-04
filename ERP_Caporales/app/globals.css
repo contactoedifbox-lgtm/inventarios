@@ -4,15 +4,40 @@
 
 :root {
   --background: #faf7f2;
-  --foreground: #1c1917;
+  --background-rgb: 250 247 242;
+  --foreground: #1e2230;
+  --foreground-rgb: 30 34 48;
   --surface: #ffffff;
-  --muted: #78716c;
-  --border: #e7e5e4;
-  --primary: #b3261e;
-  --primary-dark: #7f1d1d;
+  --surface-rgb: 255 255 255;
+  --surface-muted: #f2ede3;
+  --muted: #5a5e6b;
+  --muted-rgb: 90 94 107;
+  --border: #e3ddd0;
+  --border-rgb: 227 221 208;
+
+  --primary: #14284b;
+  --primary-rgb: 20 40 75;
+  --primary-hover: #1c3668;
+  --primary-dark: #1c3668;
+  --primary-active: #0e1d38;
   --primary-foreground: #ffffff;
-  --gold: #c99a1b;
-  --gold-soft: #f7ecd0;
+
+  --accent: #c9a24b;
+  --accent-rgb: 201 162 75;
+  --accent-hover: #b8913c;
+  --accent-soft: rgba(201, 162, 75, 0.15);
+  --gold: var(--accent);
+  --gold-soft: var(--accent-soft);
+
+  --success: #1f7a5c;
+  --success-rgb: 31 122 92;
+  --success-soft: #ddefe8;
+  --success-foreground: #14573f;
+  --wine: #7a1f3d;
+  --wine-rgb: 122 31 61;
+  --danger: #b3261e;
+  --danger-rgb: 179 38 30;
+  --danger-soft: #fbeae8;
 }
 
 @layer base {
@@ -39,8 +64,24 @@
   }
 
   ::selection {
-    background: var(--gold-soft);
+    background: var(--accent-soft);
     color: var(--foreground);
+  }
+
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

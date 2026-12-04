@@ -416,7 +416,7 @@ export function PersonalTable({
                             </button>
                           )}
                           {row.identity.rejection_reason && (
-                            <p className="w-full text-xs text-red-700">
+                            <p className="w-full text-xs text-danger">
                               Motivo: {row.identity.rejection_reason}
                             </p>
                           )}
@@ -444,7 +444,7 @@ export function PersonalTable({
                         </p>
                       )}
                       {row.requested_role === "propietario" && !row.payout && (
-                        <p className="mt-1 text-xs text-amber-700">
+                        <p className="mt-1 text-xs text-primary">
                           Solicitó ser propietario, pero aún no tiene datos
                           bancarios. El cambio será rechazado hasta que los
                           agregue.
@@ -491,7 +491,7 @@ export function PersonalTable({
       )}
 
       {action && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/55 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md">
             <CardContent className="space-y-4 p-6">
               <div>
@@ -517,7 +517,7 @@ export function PersonalTable({
               )}
 
               {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                   {error}
                 </p>
               )}

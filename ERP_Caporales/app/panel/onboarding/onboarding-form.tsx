@@ -239,20 +239,20 @@ export function OnboardingForm({
       </div>
 
       {profile.status === "validado" && !isSuperuser && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-primary">
           Tu cuenta ya está validada. Si cambias tu RUT, tu carnet o tus datos
           bancarios, volverá a revisión.
         </div>
       )}
 
       {identity?.status === "rechazado" && identity.rejection_reason && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
           Carnet rechazado: {identity.rejection_reason}
         </div>
       )}
 
       {isSuperuser && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="rounded-xl border border-success/25 bg-success-soft px-4 py-3 text-sm text-success-foreground">
           Tu cuenta es de superusuario. Los cambios de datos no pasan por la
           revisión de carnet.
         </div>
@@ -345,10 +345,10 @@ export function OnboardingForm({
                   onChange={(event) =>
                     setFrontFile(event.target.files?.[0] ?? null)
                   }
-                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-900"
+                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-accent-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary"
                 />
                 {identity?.front_path && !frontFile && (
-                  <p className="mt-2 text-xs text-emerald-700">
+                  <p className="mt-2 text-xs text-success-foreground">
                     Ya hay un frente cargado; se mantendrá si no subes uno nuevo.
                   </p>
                 )}
@@ -362,10 +362,10 @@ export function OnboardingForm({
                   onChange={(event) =>
                     setBackFile(event.target.files?.[0] ?? null)
                   }
-                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-gold-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-900"
+                  className="block w-full cursor-pointer rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-accent-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary"
                 />
                 {identity?.back_path && !backFile && (
-                  <p className="mt-2 text-xs text-emerald-700">
+                  <p className="mt-2 text-xs text-success-foreground">
                     Ya hay un reverso cargado; se mantendrá si no subes uno nuevo.
                   </p>
                 )}
@@ -532,7 +532,7 @@ export function OnboardingForm({
         </Card>
 
         {error && (
-          <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
           </p>
         )}

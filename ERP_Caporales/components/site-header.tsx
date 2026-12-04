@@ -38,7 +38,7 @@ export async function SiteHeader() {
     "Mi cuenta";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/85 backdrop-blur-xl">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
@@ -47,7 +47,7 @@ export async function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+              className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
             >
               {item.label}
             </Link>
@@ -59,7 +59,7 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/panel"
-                className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface sm:flex"
+                className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted sm:flex"
               >
                 <span className="max-w-[12rem] truncate">{displayName}</span>
                 {profile?.status === "pendiente" && (
@@ -69,7 +69,7 @@ export async function SiteHeader() {
               <form action="/auth/signout" method="post">
                 <button
                   type="submit"
-                  className="rounded-full border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+                  className="rounded-full border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
                 >
                   Salir
                 </button>
@@ -79,13 +79,13 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="hidden rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface sm:inline-flex"
+                className="hidden rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-muted sm:inline-flex"
               >
                 Ingresar
               </Link>
               <Link
                 href="/registro"
-                className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary-dark"
+                className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-[inset_0_-2px_0_0_var(--accent)] transition-colors hover:bg-primary-hover"
               >
                 Crear cuenta
               </Link>
@@ -102,7 +102,7 @@ export async function SiteHeader() {
               href={item.href}
               className={cn(
                 "whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted",
-                "hover:bg-surface hover:text-foreground",
+                "hover:bg-surface-muted hover:text-foreground",
               )}
             >
               {item.label}

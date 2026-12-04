@@ -76,7 +76,7 @@ export function LoginForm({
           Ingresa para revisar tus solicitudes, tus trajes, tus arriendos y las
           calificaciones de cada transacción.
         </p>
-        <div className="mt-10 space-y-4 border-l-2 border-gold/40 pl-6 text-sm text-muted">
+        <div className="mt-10 space-y-4 border-l-2 border-accent/40 pl-6 text-sm text-muted">
           <p>✓ Reservas con comprobante y aprobación del propietario.</p>
           <p>✓ Contrato y fechas registradas para cada arriendo.</p>
           <p>✓ Calificaciones mutuas después de completar la transacción.</p>
@@ -121,7 +121,7 @@ export function LoginForm({
           </div>
 
           {error && (
-            <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
               {error}
             </p>
           )}

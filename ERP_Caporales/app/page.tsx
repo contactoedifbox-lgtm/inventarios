@@ -9,19 +9,19 @@ const categories = [
     name: "Macho",
     description:
       "Traje con cascabeles, botas y la presencia que pide la entrada. Ideal para comparsas y presentaciones.",
-    accent: "from-red-900/90 to-red-700/80",
+    accent: "from-primary to-primary-dark",
   },
   {
     name: "Machona",
     description:
       "La fuerza de la machona con el mismo cuidado de una pieza de comparsa: cascabeles, botas y tallas a medida.",
-    accent: "from-stone-900/90 to-stone-700/80",
+    accent: "from-primary-dark to-primary",
   },
   {
     name: "Warmi",
     description:
       "Conjunto femenino con joyas, calzón y tulmas. La ficha indica qué accesorios incluye cada traje.",
-    accent: "from-amber-900/90 to-amber-700/80",
+    accent: "from-wine to-primary-dark",
   },
 ];
 
@@ -44,8 +44,8 @@ export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,var(--gold-soft),transparent_45%)]" />
-        <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full border border-gold/20" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,var(--accent-soft),transparent_45%)]" />
+        <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full border border-accent/20" />
         <div className="pointer-events-none absolute -right-10 top-48 h-44 w-44 rounded-full border border-primary/15" />
 
         <div className="container-page relative grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
@@ -74,8 +74,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Card className="relative overflow-hidden border-gold/20 bg-surface/90">
-            <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-gold-soft/60" />
+          <Card className="relative overflow-hidden border-accent/20 bg-surface/95">
+            <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-accent-soft" />
             <CardContent className="relative p-7">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -196,7 +196,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <div key={step.title} className="rounded-xl2 border border-border p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft font-display text-lg font-semibold text-amber-900">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft font-display text-lg font-semibold text-primary">
                   {index + 1}
                 </span>
                 <h3 className="mt-4 font-display text-xl font-semibold">
@@ -249,14 +249,14 @@ export default function HomePage() {
               <LinkButton
                 href="/arriendo"
                 variant="secondary"
-                className="bg-white text-primary hover:bg-white/90"
+                className="bg-surface text-primary hover:bg-surface/90"
               >
                 Ver catálogo
               </LinkButton>
               <LinkButton
                 href="/eventos"
                 variant="ghost"
-                className="text-white hover:bg-white/10"
+                className="text-white hover:bg-surface/10"
               >
                 Ver eventos
               </LinkButton>

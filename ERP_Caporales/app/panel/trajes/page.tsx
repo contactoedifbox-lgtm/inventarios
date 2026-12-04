@@ -150,7 +150,7 @@ export default async function MisTrajesPage() {
 
             return (
               <Card key={costume.id} className="overflow-hidden">
-                <div className="relative h-44 bg-gradient-to-br from-stone-200 via-stone-100 to-gold-soft">
+                <div className="relative h-44 bg-gradient-to-br from-surface-muted via-background to-gold-soft">
                   {primaryUrl ? (
                     <ClickableImage
                       src={primaryUrl}
@@ -160,7 +160,7 @@ export default async function MisTrajesPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-3xl text-stone-400">
+                    <div className="flex h-full items-center justify-center text-3xl text-muted">
                       ✦
                     </div>
                   )}

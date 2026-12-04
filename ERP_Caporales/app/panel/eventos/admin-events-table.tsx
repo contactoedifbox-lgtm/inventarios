@@ -228,7 +228,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
       </div>
 
       {error && !action && (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -322,7 +322,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
                 )}
 
                 {row.rejection_reason && (
-                  <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <p className="mt-4 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                     Motivo del rechazo: {row.rejection_reason}
                   </p>
                 )}
@@ -333,7 +333,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
       )}
 
       {action && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/55 backdrop-blur-sm p-4">
           <Card className="max-h-[90vh] w-full max-w-lg overflow-y-auto">
             <CardContent className="space-y-4 p-6">
               <h3 className="font-display text-2xl font-semibold">
@@ -343,7 +343,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
               {action.type === "create" || action.type === "edit" ? (
                 <>
                   {action.type === "edit" && (
-                    <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-primary">
                       Si cambias las fechas, los arriendos activos de este
                       evento se desplazan y pueden resolverse conflictos.
                     </p>
@@ -429,7 +429,7 @@ export function AdminEventsTable({ rows }: { rows: AdminEventRow[] }) {
               )}
 
               {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                   {error}
                 </p>
               )}

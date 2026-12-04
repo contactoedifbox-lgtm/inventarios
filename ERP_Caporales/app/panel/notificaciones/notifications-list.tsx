@@ -233,7 +233,7 @@ export function NotificationsList({
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/55 backdrop-blur-sm p-4">
           <Card className="max-h-[85vh] w-full max-w-lg overflow-y-auto">
             <CardContent className="space-y-5 p-6">
               <div className="flex items-start justify-between gap-4">
@@ -293,7 +293,7 @@ export function NotificationsList({
                     )}
 
                     {eventReason && (
-                      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                         Motivo: {eventReason}
                       </p>
                     )}
@@ -341,7 +341,7 @@ export function NotificationsList({
               </div>
 
               {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p className="rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
                   {error}
                 </p>
               )}
