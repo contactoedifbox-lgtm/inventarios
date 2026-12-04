@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("group inline-flex items-center gap-3", className)}>
-      <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
+      <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-active text-primary-foreground shadow-[0_10px_24px_-10px_rgba(20,40,75,0.65)] ring-1 ring-accent/35 transition-transform duration-300 ease-smooth group-hover:scale-105">
         <svg
           viewBox="0 0 32 32"
           fill="none"

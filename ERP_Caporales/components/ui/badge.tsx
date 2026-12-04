@@ -4,11 +4,14 @@ import { cn } from "@/lib/utils";
 type BadgeTone = "neutral" | "gold" | "success" | "warning" | "danger";
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-surface-muted text-muted",
-  gold: "bg-accent-soft text-primary",
-  success: "bg-success-soft text-success-foreground",
-  warning: "bg-accent-soft text-primary",
-  danger: "bg-danger-soft text-danger",
+  neutral:
+    "bg-surface-muted/80 text-muted ring-1 ring-inset ring-border/80 backdrop-blur-sm",
+  gold: "bg-accent-soft text-primary ring-1 ring-inset ring-accent/30 backdrop-blur-sm",
+  success:
+    "bg-success-soft text-success-foreground ring-1 ring-inset ring-success/20",
+  warning:
+    "bg-accent-soft text-primary ring-1 ring-inset ring-accent/30 backdrop-blur-sm",
+  danger: "bg-danger-soft text-danger ring-1 ring-inset ring-danger/20",
 };
 
 export function Badge({

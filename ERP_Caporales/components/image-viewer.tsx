@@ -124,7 +124,7 @@ export function ImageViewerProvider({
           onClick={closeImage}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl2 bg-surface shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl2 border border-white/70 bg-surface/95 shadow-glow backdrop-blur-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
@@ -141,7 +141,7 @@ export function ImageViewerProvider({
               <button
                 type="button"
                 onClick={closeImage}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-lg text-foreground hover:bg-surface-muted"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-lg text-foreground transition-colors hover:bg-border"
                 aria-label="Cerrar"
               >
                 ×
@@ -157,7 +157,7 @@ export function ImageViewerProvider({
                       event.stopPropagation();
                       previousImage();
                     }}
-                    className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white transition-colors hover:bg-primary-active sm:left-4"
+                    className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white shadow-[0_12px_24px_-12px_rgba(14,29,56,0.9)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-primary-active sm:left-4"
                     aria-label="Imagen anterior"
                   >
                     <svg
@@ -179,7 +179,7 @@ export function ImageViewerProvider({
                       event.stopPropagation();
                       nextImage();
                     }}
-                    className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white transition-colors hover:bg-primary-active sm:right-4"
+                    className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary/75 text-white shadow-[0_12px_24px_-12px_rgba(14,29,56,0.9)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-primary-active sm:right-4"
                     aria-label="Imagen siguiente"
                   >
                     <svg

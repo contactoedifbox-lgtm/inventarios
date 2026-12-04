@@ -12,7 +12,7 @@ export function PageHero({
   action?: ReactNode;
 }) {
   return (
-    <section className="border-b border-border bg-surface/60">
+    <section className="border-b border-border bg-surface/50 backdrop-blur-sm">
       <div className="container-page flex flex-col gap-8 py-16 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">

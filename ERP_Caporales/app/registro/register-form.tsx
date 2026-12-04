@@ -98,7 +98,7 @@ export function RegisterForm() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-md rounded-xl2 border border-border bg-surface p-8 shadow-soft">
+      <div className="glass mx-auto w-full max-w-md rounded-xl2 p-8">
         <div className="lg:hidden">
           <Badge tone="gold">Únete a Caporales</Badge>
         </div>

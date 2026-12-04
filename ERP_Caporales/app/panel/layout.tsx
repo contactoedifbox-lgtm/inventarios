@@ -80,7 +80,7 @@ export default async function PanelLayout({
   return (
     <div className="container-page grid gap-8 py-10 lg:grid-cols-[240px_1fr] lg:py-14">
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-xl2 border border-border bg-surface p-4 shadow-soft">
+        <div className="glass rounded-xl2 p-4">
           <div className="flex items-center gap-3 border-b border-border pb-4">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-display text-lg font-semibold text-primary-foreground">
               {initials(profile?.first_name, profile?.last_name)}

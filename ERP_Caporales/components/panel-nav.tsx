@@ -25,10 +25,10 @@ export function PanelNav({ items }: { items: PanelNavItem[] }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+              "flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200",
               active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted hover:bg-surface hover:text-foreground",
+                ? "bg-gradient-to-br from-primary to-primary-active text-primary-foreground shadow-[0_12px_24px_-14px_rgba(20,40,75,0.75)]"
+                : "text-muted hover:bg-surface/80 hover:text-foreground hover:shadow-sm",
             )}
           >
             <span>{item.label}</span>

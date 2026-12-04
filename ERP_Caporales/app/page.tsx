@@ -45,8 +45,8 @@ export default function HomePage() {
     <>
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,var(--accent-soft),transparent_45%)]" />
-        <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full border border-accent/20" />
-        <div className="pointer-events-none absolute -right-10 top-48 h-44 w-44 rounded-full border border-primary/15" />
+        <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 animate-float-soft rounded-full border border-accent/20 bg-accent/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-10 top-48 h-44 w-44 rounded-full border border-primary/15 bg-primary/5 blur-3xl" />
 
         <div className="container-page relative grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
           <div>
@@ -74,7 +74,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Card className="relative overflow-hidden border-accent/20 bg-surface/95">
+          <Card className="hero-card-3d glass relative overflow-hidden border-accent/20">
             <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-accent-soft" />
             <CardContent className="relative p-7">
               <div className="flex items-center justify-between gap-3">
@@ -154,7 +154,10 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {categories.map((category) => (
-            <Card key={category.name} className="overflow-hidden">
+            <Card
+              key={category.name}
+              className="group overflow-hidden transition-transform duration-300 ease-smooth hover:-translate-y-1"
+            >
               <div
                 className={`relative h-36 bg-gradient-to-br ${category.accent} p-6 text-white`}
               >
@@ -234,7 +237,7 @@ export default function HomePage() {
       </section>
 
       <section className="container-page pb-24">
-        <div className="rounded-xl2 bg-primary px-8 py-12 text-primary-foreground sm:px-12">
+        <div className="cta-surface rounded-xl2 px-8 py-12 text-primary-foreground sm:px-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

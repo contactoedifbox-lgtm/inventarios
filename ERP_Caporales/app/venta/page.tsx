@@ -64,7 +64,7 @@ export default async function VentaPage({
       <section className="container-page py-12">
         <form
           method="get"
-          className="grid gap-3 rounded-xl2 border border-border bg-surface p-4 shadow-soft sm:grid-cols-2 lg:grid-cols-5"
+          className="glass grid gap-3 rounded-xl2 p-4 sm:grid-cols-2 lg:grid-cols-5"
         >
           <select
             name="categoria"
