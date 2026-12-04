@@ -1,0 +1,82 @@
+# ERP Caporales
+
+Marketplace de arriendo y venta de trajes de caporales. Construido con Next.js, Supabase y RLS.
+
+## Documentación de diseño
+
+- `GLOSSARY.md`: vocabulario del dominio.
+- `docs/modelo-de-datos.md`: entidades, estados y reglas.
+- `docs/plan-implementacion.md`: fases 0 a 8.
+- `docs/adr/`: decisiones de arquitectura.
+
+## Requisitos
+
+- Node.js 22 o superior.
+- Una cuenta de Supabase con el proyecto `nskbsgwrugdupfcxpocy`.
+
+## Configuración local
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://nskbsgwrugdupfcxpocy.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+La clave publicable es segura para el navegador. La `service_role` no se usa en el cliente.
+
+## Base de datos
+
+Las migraciones viven en `supabase/migrations/` y ya están aplicadas al proyecto remoto:
+
+1. Enums y tablas.
+2. Funciones auxiliares y triggers.
+3. RLS por defecto cerrado.
+4. Configuración, buckets y políticas de Storage.
+
+Para volver a aplicar en otro proyecto, usa la CLI de Supabase o el editor SQL en el mismo orden.
+
+## Superusuario maestro
+
+1. Crea una cuenta desde `/registro` o con Google.
+2. Confirma el correo si corresponde.
+3. Ejecuta en el SQL Editor:
+
+```sql
+select public.bootstrap_master('tu@correo.cl');
+```
+
+La función solo puede ejecutarse con el rol de servicio. Crea un único maestro; para transferirlo, primero degrada al maestro actual con una migración controlada.
+
+## Google OAuth
+
+El código ya envía a `/auth/callback`, pero el proveedor debe configurarse en Supabase:
+
+1. Crea credenciales OAuth en Google Cloud Console.
+2. En Supabase, Authentication → Providers → Google, pega Client ID y Secret.
+3. Agrega como redirect autorizado `https://<proyecto>.supabase.co/auth/v1/callback`.
+4. En Google, agrega el origen de la app y el redirect de Supabase.
+5. Configura las plantillas de correo para que apunten a `/auth/confirm` si usas `token_hash`.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run typecheck
+```
+
+## Estado
+
+- Fases 0 a 7 implementadas como MVP: fundaciones, cuentas y KYC, eventos, trajes y catálogo, transacciones y comprobantes, comisiones, no devolución, calificaciones y notificaciones.
+- Fase 8 parcial: cabeceras de seguridad y documentos legales preliminares.
+- Pendientes conocidos: MFA e invitación de superusuarios por correo, reasignación automática en conflictos de reprogramación, carrito multi-traje y contrato/expediente imprimible.
+- Ver `docs/plan-implementacion.md` e issues del repositorio.
