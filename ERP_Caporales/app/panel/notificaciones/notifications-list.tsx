@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/client";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatDateRange } from "@/lib/utils";
 
 export type NotificationItem = {
   id: string;
@@ -38,14 +38,26 @@ const typeLabels: Record<string, string> = {
 };
 
 const fieldLabels: Record<string, string> = {
-  event_id: "Evento",
-  transaction_id: "Transacción",
-  costume_id: "Traje",
-  name: "Nombre",
   reason: "Motivo",
   status: "Estado",
-  owner: "Propietario",
 };
+
+type EventDetails = {
+  name: string;
+  place: string;
+  start_date: string;
+  end_date: string;
+  description: string | null;
+  status: string;
+  rejection_reason: string | null;
+};
+
+function payloadObject(payload: unknown): Record<string, unknown> {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return {};
+  }
+  return payload as Record<string, unknown>;
+}
 
 function payloadEntries(payload: unknown) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
@@ -75,6 +87,7 @@ export function NotificationsList({
   const [supabase] = useState(() => createClient());
   const [items, setItems] = useState(notifications);
   const [selected, setSelected] = useState<NotificationItem | null>(null);
+  const [eventDetails, setEventDetails] = useState<EventDetails | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -84,6 +97,22 @@ export function NotificationsList({
   async function open(notification: NotificationItem) {
     setError(null);
     setSelected(notification);
+    setEventDetails(null);
+
+    const payload = payloadObject(notification.payload);
+    const eventId = payload.event_id ? String(payload.event_id) : null;
+
+    if (notification.type.startsWith("evento_") && eventId) {
+      const { data } = await supabase
+        .from("events")
+        .select(
+          "name,place,start_date,end_date,description,status,rejection_reason",
+        )
+        .eq("id", eventId)
+        .maybeSingle();
+
+      if (data) setEventDetails(data);
+    }
 
     if (notification.read_at) return;
 
@@ -119,6 +148,51 @@ export function NotificationsList({
       </Card>
     );
   }
+
+  const selectedPayload = selected ? payloadObject(selected.payload) : {};
+  const isEventNotification = selected?.type.startsWith("evento_") ?? false;
+  const eventName =
+    eventDetails?.name ??
+    (selectedPayload.name ? String(selectedPayload.name) : "Evento");
+  const eventPlace =
+    eventDetails?.place ??
+    (selectedPayload.place ? String(selectedPayload.place) : "");
+  const eventStart =
+    eventDetails?.start_date ??
+    (selectedPayload.start_date ? String(selectedPayload.start_date) : null);
+  const eventEnd =
+    eventDetails?.end_date ??
+    (selectedPayload.end_date ? String(selectedPayload.end_date) : null);
+  const eventDescription =
+    eventDetails?.description ??
+    (selectedPayload.description ? String(selectedPayload.description) : null);
+  const eventStatus =
+    eventDetails?.status ??
+    (selectedPayload.status ? String(selectedPayload.status) : null);
+  const eventReason =
+    eventDetails?.rejection_reason ??
+    (selectedPayload.reason ? String(selectedPayload.reason) : null);
+  const transactionId = selectedPayload.transaction_id
+    ? String(selectedPayload.transaction_id)
+    : null;
+  const hiddenPayloadKeys = new Set([
+    "event_id",
+    "transaction_id",
+    "costume_id",
+    "owner",
+    "name",
+    "place",
+    "start_date",
+    "end_date",
+    "description",
+  ]);
+  const visiblePayload = Object.entries(selectedPayload).filter(
+    ([key, value]) =>
+      !hiddenPayloadKeys.has(key) &&
+      value !== null &&
+      value !== undefined &&
+      value !== "",
+  );
 
   return (
     <>
@@ -179,40 +253,90 @@ export function NotificationsList({
                 </Badge>
               </div>
 
-              <div className="space-y-3 border-t border-border pt-4">
-                {payloadEntries(selected.payload).length === 0 ? (
-                  <p className="text-sm text-muted">
-                    Esta notificación no tiene más detalles.
-                  </p>
+              <div className="space-y-4 border-t border-border pt-4">
+                {isEventNotification ? (
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                        Evento
+                      </p>
+                      <p className="mt-1 font-display text-lg font-semibold">
+                        {eventName}
+                      </p>
+                      {eventPlace && (
+                        <p className="text-sm text-muted">{eventPlace}</p>
+                      )}
+                      {eventStart && eventEnd && (
+                        <p className="mt-1 text-sm text-muted">
+                          {formatDateRange(eventStart, eventEnd)}
+                        </p>
+                      )}
+                      {eventDescription && (
+                        <p className="mt-3 text-sm leading-6 text-muted">
+                          {eventDescription}
+                        </p>
+                      )}
+                    </div>
+
+                    {eventStatus && (
+                      <Badge
+                        tone={
+                          eventStatus === "aprobado"
+                            ? "success"
+                            : eventStatus === "rechazado"
+                              ? "danger"
+                              : "warning"
+                        }
+                      >
+                        {eventStatus}
+                      </Badge>
+                    )}
+
+                    {eventReason && (
+                      <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        Motivo: {eventReason}
+                      </p>
+                    )}
+
+                    <Link
+                      href="/eventos"
+                      className="inline-flex text-sm font-semibold text-primary"
+                    >
+                      Ver eventos →
+                    </Link>
+                  </div>
                 ) : (
-                  <dl className="grid gap-3 text-sm">
-                    {payloadEntries(selected.payload).map(([key, value]) => (
-                      <div key={key}>
-                        <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-                          {fieldLabels[key] ?? key}
-                        </dt>
-                        <dd className="mt-0.5 break-words text-foreground">
-                          {key === "transaction_id" ? (
-                            <Link
-                              href="/panel/arriendos"
-                              className="font-semibold text-primary"
-                            >
-                              {String(value)} · Ver mis arriendos
-                            </Link>
-                          ) : key === "event_id" ? (
-                            <Link
-                              href="/eventos"
-                              className="font-semibold text-primary"
-                            >
-                              {String(value)} · Ver eventos
-                            </Link>
-                          ) : (
-                            String(value)
-                          )}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <>
+                    {visiblePayload.length > 0 && (
+                      <dl className="grid gap-3 text-sm">
+                        {visiblePayload.map(([key, value]) => (
+                          <div key={key}>
+                            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                              {fieldLabels[key] ?? key}
+                            </dt>
+                            <dd className="mt-0.5 break-words text-foreground">
+                              {String(value)}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+
+                    {transactionId && (
+                      <Link
+                        href="/panel/arriendos"
+                        className="inline-flex text-sm font-semibold text-primary"
+                      >
+                        Ver mis arriendos →
+                      </Link>
+                    )}
+
+                    {visiblePayload.length === 0 && !transactionId && (
+                      <p className="text-sm text-muted">
+                        Esta notificación no tiene más detalles.
+                      </p>
+                    )}
+                  </>
                 )}
               </div>
 
