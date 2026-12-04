@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ClickableImage } from "@/components/clickable-image";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -152,12 +152,12 @@ export default async function MisTrajesPage() {
               <Card key={costume.id} className="overflow-hidden">
                 <div className="relative h-44 bg-gradient-to-br from-stone-200 via-stone-100 to-gold-soft">
                   {primaryUrl ? (
-                    <Image
+                    <ClickableImage
                       src={primaryUrl}
                       alt={`${costume.category} ${costume.grouping}`}
-                      fill
+                      title={`${costume.category} ${costume.grouping}`}
+                      className="h-44 w-full"
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-3xl text-stone-400">

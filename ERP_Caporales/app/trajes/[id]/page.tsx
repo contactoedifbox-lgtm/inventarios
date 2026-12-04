@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +7,7 @@ import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
 import { publicImageUrl } from "@/lib/storage";
 import { formatCLP, formatDateRange } from "@/lib/utils";
+import { CostumeGallery } from "./costume-gallery";
 
 type Params = Promise<{ id: string }>;
 
@@ -69,7 +69,9 @@ export default async function TrajePage({ params }: { params: Params }) {
     .order("start_date", { ascending: true });
 
   const images = imagePaths(costume.images);
-  const primary = publicImageUrl(images[0]);
+  const imageUrls = images
+    .map((path) => publicImageUrl(path))
+    .filter((url): url is string => Boolean(url));
   const eventList = (events ?? []).filter((event) =>
     costume.event_ids.includes(event.id),
   );
@@ -89,47 +91,10 @@ export default async function TrajePage({ params }: { params: Params }) {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-4">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl2 border border-border bg-stone-100">
-            {primary ? (
-              <Image
-                src={primary}
-                alt={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover"
-                priority
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-5xl text-stone-400">
-                ✦
-              </div>
-            )}
-          </div>
-          {images.length > 1 && (
-            <div className="grid grid-cols-4 gap-3">
-              {images.slice(1, 9).map((path) => {
-                const url = publicImageUrl(path);
-                return (
-                  <div
-                    key={path}
-                    className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
-                  >
-                    {url && (
-                      <Image
-                        src={url}
-                        alt="Imagen del traje"
-                        fill
-                        sizes="20vw"
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <CostumeGallery
+          images={imageUrls}
+          alt={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
+        />
 
         <div>
           <div className="flex flex-wrap items-center gap-2">

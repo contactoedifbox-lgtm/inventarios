@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useImageViewer } from "@/components/image-viewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -61,6 +62,7 @@ export function CostumeForm({
   initial?: CostumeInitial | null;
 }) {
   const router = useRouter();
+  const { openImage } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [costumeId] = useState(() => initial?.id ?? crypto.randomUUID());
 
@@ -590,17 +592,29 @@ export function CostumeForm({
                     className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100"
                   >
                     {url && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={url}
-                        alt="Imagen del traje"
-                        className="h-full w-full object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openImage({
+                            src: url,
+                            alt: "Imagen del traje",
+                            title: "Imagen del traje",
+                          })
+                        }
+                        className="h-full w-full"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={url}
+                          alt="Imagen del traje"
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
                     )}
                     <button
                       type="button"
                       onClick={() => removeExistingImage(index)}
-                      className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+                      className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
                       aria-label="Quitar imagen"
                     >
                       ×
@@ -670,6 +684,7 @@ function NewFilePreview({
   file: File;
   onRemove: () => void;
 }) {
+  const { openImage } = useImageViewer();
   const [url, setUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -681,13 +696,25 @@ function NewFilePreview({
   return (
     <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-stone-100">
       {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={file.name} className="h-full w-full object-cover" />
+        <button
+          type="button"
+          onClick={() =>
+            openImage({ src: url, alt: file.name, title: file.name })
+          }
+          className="h-full w-full"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={url}
+            alt={file.name}
+            className="h-full w-full object-cover"
+          />
+        </button>
       )}
       <button
         type="button"
         onClick={onRemove}
-        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
+        className="absolute right-1.5 top-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-stone-950/70 text-sm text-white"
         aria-label="Quitar imagen"
       >
         ×

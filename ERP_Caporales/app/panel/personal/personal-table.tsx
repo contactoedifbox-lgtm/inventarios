@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useImageViewer } from "@/components/image-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -93,6 +94,7 @@ export function PersonalTable({
   isMaster: boolean;
 }) {
   const router = useRouter();
+  const { openImage } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [filter, setFilter] = useState("todos");
   const [action, setAction] = useState<Action | null>(null);
@@ -373,24 +375,34 @@ export function PersonalTable({
                             {row.identity.status}
                           </Badge>
                           {row.identity.frontUrl && (
-                            <a
-                              href={row.identity.frontUrl}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openImage({
+                                  src: row.identity?.frontUrl as string,
+                                  alt: `Carnet frente · ${fullName(row)}`,
+                                  title: `Carnet frente · ${fullName(row)}`,
+                                })
+                              }
                               className="font-semibold text-primary"
                             >
                               Ver frente
-                            </a>
+                            </button>
                           )}
                           {row.identity.backUrl && (
-                            <a
-                              href={row.identity.backUrl}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openImage({
+                                  src: row.identity?.backUrl as string,
+                                  alt: `Carnet reverso · ${fullName(row)}`,
+                                  title: `Carnet reverso · ${fullName(row)}`,
+                                })
+                              }
                               className="font-semibold text-primary"
                             >
                               Ver reverso
-                            </a>
+                            </button>
                           )}
                           {row.identity.rejection_reason && (
                             <p className="w-full text-xs text-red-700">

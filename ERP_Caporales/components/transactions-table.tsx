@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useImageViewer } from "@/components/image-viewer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/client";
 import { formatCLP, formatDate } from "@/lib/utils";
 
@@ -168,6 +168,7 @@ export function TransactionsTable({
   userId: string;
 }) {
   const router = useRouter();
+  const { openImage } = useImageViewer();
   const [supabase] = useState(() => createClient());
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -379,20 +380,37 @@ export function TransactionsTable({
               <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 {row.payments
                   .filter((payment) => payment.proofUrl)
-                  .map((payment) => (
-                    <LinkButton
-                      key={payment.id}
-                      href={payment.proofUrl as string}
-                      target="_blank"
-                      rel="noreferrer"
-                      variant="outline"
-                      size="sm"
-                    >
-                      {payment.kind === "saldo"
-                        ? "Ver comprobante de saldo"
-                        : "Ver comprobante"}
-                    </LinkButton>
-                  ))}
+                  .map((payment) => {
+                    const proofUrl = payment.proofUrl as string;
+                    const isPdf = proofUrl
+                      .split("?")[0]
+                      .toLowerCase()
+                      .endsWith(".pdf");
+
+                    return (
+                      <Button
+                        key={payment.id}
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          openImage({
+                            src: proofUrl,
+                            title:
+                              payment.kind === "saldo"
+                                ? "Comprobante de saldo"
+                                : "Comprobante de transferencia",
+                            alt: "Comprobante de transferencia",
+                            kind: isPdf ? "pdf" : "image",
+                          })
+                        }
+                      >
+                        {payment.kind === "saldo"
+                          ? "Ver comprobante de saldo"
+                          : "Ver comprobante"}
+                      </Button>
+                    );
+                  })}
                 {role === "cliente" && row.status === "solicitada" && !initialPayment?.proofUrl && (
                   <ProofUploader transactionId={row.id} mode="initial" onDone={refresh} />
                 )}

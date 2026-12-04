@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ClickableImage } from "@/components/clickable-image";
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -84,12 +84,12 @@ export default async function PublicacionesPage() {
               <Card key={costume.id} className="overflow-hidden">
                 <div className="relative h-40 bg-stone-100">
                   {imageUrl ? (
-                    <Image
+                    <ClickableImage
                       src={imageUrl}
                       alt={costume.grouping}
-                      fill
+                      title={costume.grouping}
+                      className="h-40 w-full"
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-3xl text-stone-400">
