@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ClickableImage } from "@/components/clickable-image";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { publicImageUrl } from "@/lib/storage";
@@ -72,30 +72,30 @@ export function CostumeCard({
     mode === "arriendo" ? costume.rental_price : costume.sale_price ?? 0;
 
   return (
-    <Link href={`/trajes/${costume.id}`} className="group block">
-      <Card className="h-full overflow-hidden transition-transform duration-200 group-hover:-translate-y-1">
-        <div className="relative h-56 bg-gradient-to-br from-stone-200 via-stone-100 to-gold-soft">
-          {primary ? (
-            <Image
-              src={primary}
-              alt={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-4xl text-stone-400">
-              ✦
-            </div>
-          )}
-          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            <Badge tone="gold">{categoryLabels[costume.category] ?? costume.category}</Badge>
-            <Badge tone={status === "disponible" || status === "en_venta" ? "success" : "warning"}>
-              {statusLabels[status] ?? status}
-            </Badge>
+    <Card className="h-full overflow-hidden transition-transform duration-200 hover:-translate-y-1">
+      <div className="relative h-56 bg-gradient-to-br from-stone-200 via-stone-100 to-gold-soft">
+        {primary ? (
+          <ClickableImage
+            src={primary}
+            alt={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
+            title={`${categoryLabels[costume.category] ?? costume.category} ${costume.grouping}`}
+            className="h-56 w-full"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-4xl text-stone-400">
+            ✦
           </div>
+        )}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <Badge tone="gold">{categoryLabels[costume.category] ?? costume.category}</Badge>
+          <Badge tone={status === "disponible" || status === "en_venta" ? "success" : "warning"}>
+            {statusLabels[status] ?? status}
+          </Badge>
         </div>
+      </div>
 
+      <Link href={`/trajes/${costume.id}`} className="block">
         <CardContent className="p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -125,7 +125,7 @@ export function CostumeCard({
             </p>
           )}
         </CardContent>
-      </Card>
-    </Link>
+      </Link>
+    </Card>
   );
 }
