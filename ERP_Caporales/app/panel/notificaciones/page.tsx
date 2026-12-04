@@ -1,29 +1,7 @@
 import { redirect } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
-import { formatDate } from "@/lib/utils";
 import { NotificationActions } from "./notification-actions";
-
-const typeLabels: Record<string, string> = {
-  evento_solicitado: "Evento solicitado",
-  evento_aprobado: "Evento aprobado",
-  evento_rechazado: "Evento rechazado",
-  evento_editado: "Evento editado",
-  solicitud_recibida: "Solicitud recibida",
-  pago_en_revision: "Pago en revisión",
-  transaccion_aprobada: "Transacción aprobada",
-  transaccion_rechazada: "Transacción rechazada",
-  transaccion_cancelada: "Transacción cancelada",
-  transaccion_expirada: "Transacción expirada",
-  transaccion_entregada: "Transacción entregada",
-  transaccion_completada: "Transacción completada",
-  saldo_en_revision: "Saldo en revisión",
-  saldo_confirmado: "Saldo confirmado",
-  venta_recibida: "Venta recibida",
-  no_devolucion_reportada: "No devolución reportada",
-  sancion_no_devolucion: "Sanción por no devolución",
-};
+import { NotificationsList } from "./notifications-list";
 
 export default async function NotificacionesPage() {
   const supabase = await createClient();
@@ -59,43 +37,7 @@ export default async function NotificacionesPage() {
         <NotificationActions />
       </div>
 
-      {!notifications || notifications.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center text-sm text-muted">
-            No tienes notificaciones todavía.
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid gap-3">
-          {notifications.map((notification) => (
-            <Card
-              key={notification.id}
-              className={notification.read_at ? "" : "border-primary/30 bg-primary/5"}
-            >
-              <CardContent className="flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-center">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold">
-                      {typeLabels[notification.type] ?? notification.type}
-                    </p>
-                    {!notification.read_at && <Badge tone="warning">Nueva</Badge>}
-                  </div>
-                  <p className="mt-1 text-xs text-muted">
-                    {formatDate(notification.created_at)}
-                  </p>
-                </div>
-                <p className="text-xs text-muted">
-                  {notification.payload &&
-                  typeof notification.payload === "object" &&
-                  "name" in notification.payload
-                    ? String((notification.payload as { name?: unknown }).name)
-                    : ""}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+      <NotificationsList notifications={notifications ?? []} />
     </div>
   );
 }
