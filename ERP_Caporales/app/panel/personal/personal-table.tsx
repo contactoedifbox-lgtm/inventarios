@@ -105,14 +105,18 @@ export function PersonalTable({
     if (filter === "solicitudes") {
       return rows.filter((row) => row.requested_role === "propietario");
     }
+    if (["cliente", "propietario", "superusuario"].includes(filter)) {
+      return rows.filter((row) => row.role === filter);
+    }
     return rows.filter((row) => row.status === filter);
   }, [filter, rows]);
 
   const filters = [
     ["todos", "Todos"],
     ["pendiente", "Pendientes"],
-    ["validado", "Validados"],
-    ["rechazado", "Rechazados"],
+    ["cliente", "Clientes"],
+    ["propietario", "Propietarios"],
+    ["superusuario", "Superusuarios"],
     ["bloqueado", "Bloqueados"],
     ["solicitudes", "Solicitudes"],
   ];
@@ -221,8 +225,8 @@ export function PersonalTable({
             onClick={() => setFilter(value)}
             className={
               filter === value
-                ? "rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-                : "rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted hover:text-foreground"
+                ? "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+                : "rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted hover:text-foreground"
             }
           >
             {label}

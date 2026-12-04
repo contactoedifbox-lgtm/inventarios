@@ -128,7 +128,7 @@ export default async function PersonalPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {[
           ["Pendientes", pending],
           ["Clientes", clients],
@@ -138,11 +138,11 @@ export default async function PersonalPage() {
           ["Solicitudes", requests],
         ].map(([label, value]) => (
           <Card key={label}>
-            <CardContent className="p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+            <CardContent className="p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
                 {label}
               </p>
-              <p className="mt-2 font-display text-3xl font-semibold">
+              <p className="mt-1 font-display text-xl font-semibold">
                 {value}
               </p>
             </CardContent>
