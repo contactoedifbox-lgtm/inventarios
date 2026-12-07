@@ -192,3 +192,13 @@
     animation: float-soft 9s ease-in-out infinite;
   }
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

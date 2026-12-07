@@ -913,6 +913,10 @@ export type Database = {
         }
         Returns: string
       }
+      get_no_return_dossier: {
+        Args: { p_transaction_id: string }
+        Returns: Json
+      }
       mark_all_notifications_read: {
         Args: Record<PropertyKey, never>
         Returns: undefined

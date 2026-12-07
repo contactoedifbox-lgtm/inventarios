@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
 import { formatCLP, formatDate } from "@/lib/utils";
 
@@ -55,7 +56,7 @@ export default async function AdminTransaccionesPage() {
     supabase
       .from("transactions")
       .select(
-        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,snapshot",
+        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,no_return_reported_at,snapshot",
       )
       .order("created_at", { ascending: false })
       .limit(100),
@@ -122,6 +123,24 @@ export default async function AdminTransaccionesPage() {
                     <span>Creada: {formatDate(transaction.created_at)}</span>
                     {transaction.completed_at && (
                       <span>Completada: {formatDate(transaction.completed_at)}</span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <LinkButton
+                      href={`/panel/arriendos/${transaction.id}/contrato`}
+                      variant="outline"
+                      size="sm"
+                    >
+                      Contrato
+                    </LinkButton>
+                    {transaction.no_return_reported_at && (
+                      <LinkButton
+                        href={`/panel/arriendos/${transaction.id}/expediente`}
+                        variant="outline"
+                        size="sm"
+                      >
+                        Expediente
+                      </LinkButton>
                     )}
                   </div>
                 </CardContent>

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useImageViewer } from "@/components/image-viewer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { LinkButton } from "@/components/ui/link-button";
 import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
 import { formatCLP, formatDate } from "@/lib/utils";
@@ -389,6 +390,22 @@ export function TransactionsTable({
               )}
 
               <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                <LinkButton
+                  href={`/panel/arriendos/${row.id}/contrato`}
+                  variant="outline"
+                  size="sm"
+                >
+                  Contrato
+                </LinkButton>
+                {role === "propietario" && row.no_return_reported_at && (
+                  <LinkButton
+                    href={`/panel/arriendos/${row.id}/expediente`}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Expediente
+                  </LinkButton>
+                )}
                 {row.payments
                   .filter((payment) => payment.proofUrl)
                   .map((payment, proofIndex) => {

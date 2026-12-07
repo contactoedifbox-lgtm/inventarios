@@ -38,7 +38,7 @@ export async function SiteHeader() {
     "Mi cuenta";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/70 shadow-[0_10px_30px_-26px_rgba(20,40,75,0.5)] backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-surface/70 shadow-[0_10px_30px_-26px_rgba(20,40,75,0.5)] backdrop-blur-2xl print:hidden">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 

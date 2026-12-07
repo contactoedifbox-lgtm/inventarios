@@ -92,7 +92,8 @@ Reglas: cada traje se edita, se reserva y se vende por separado. El propietario 
 - `status`: `solicitada`, `en_revision`, `reservada`, `arrendada`, `vendida`, `entregada`, `completada`, `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 - `total_amount`, `abono_amount`, `balance_amount`.
 - `delivery_date`, `return_date`, `original_delivery_date`, `original_return_date`, `modifications_count`.
-- Copia comercial: categoría, tallas, agrupación, año, accesorios, precios, datos bancarios del propietario, versión de términos.
+- Copia comercial: categoría, tallas, agrupación, año, accesorios, precios, datos bancarios del propietario, identidad de contacto del cliente (nombre, RUT, correo y teléfono) y versión de términos. El contrato se arma desde esta copia.
+- Expediente: el propietario accede a la identidad ampliada del cliente, sus documentos de identidad y los comprobantes mediante el RPC `get_no_return_dossier`.
 - Fechas: `created_at`, `approved_at`, `delivered_at`, `returned_at`, `completed_at`, `cancelled_at`.
 - Cierre: `rejection_reason`, `cancellation_reason`, `cancelled_by`, `expires_at`.
 - No devolución: `no_return_reported_at`, `no_return_notified_at`, `penalty_applied_at`.
