@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useCart } from "@/components/cart-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,6 +56,7 @@ export function PurchaseForm({
   modalidad: "reserva" | "total";
 }) {
   const router = useRouter();
+  const { addItem } = useCart();
   const [supabase] = useState(() => createClient());
   const firstEvent = events[0] ?? null;
   const [eventId, setEventId] = useState(firstEvent?.id ?? "");
@@ -64,6 +66,7 @@ export function PurchaseForm({
   const [payout, setPayout] = useState<Payout | null>(null);
   const [proofFile, setProofFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [added, setAdded] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const total = tipo === "arriendo" ? costume.rental_price : costume.sale_price ?? 0;
@@ -81,23 +84,59 @@ export function PurchaseForm({
     }
   }
 
+  function validateSelection() {
+    if (tipo !== "arriendo") return null;
+
+    if (!eventId || !deliveryDate || !returnDate) {
+      return "Selecciona el evento y las fechas de entrega y devolución.";
+    }
+    if (returnDate < deliveryDate) {
+      return "La fecha de devolución no puede ser anterior a la entrega.";
+    }
+    if (
+      selectedEvent &&
+      (deliveryDate > selectedEvent.start_date ||
+        returnDate < selectedEvent.end_date)
+    ) {
+      return "Las fechas deben cubrir el evento.";
+    }
+
+    return null;
+  }
+
+  function addToCart() {
+    const validation = validateSelection();
+    if (validation) {
+      setError(validation);
+      return;
+    }
+
+    addItem({
+      costumeId: costume.id,
+      costumeLabel: `${costume.grouping} · Talla ${costume.suit_size}`,
+      kind: tipo,
+      modality: modalidad,
+      eventId: tipo === "arriendo" ? eventId : null,
+      eventLabel: tipo === "arriendo" ? selectedEvent?.name ?? null : null,
+      deliveryDate:
+        tipo === "arriendo" ? deliveryDate : costume.sale_delivery_date,
+      returnDate: tipo === "arriendo" ? returnDate : null,
+      total,
+      abono,
+    });
+    setError(null);
+    setAdded(true);
+  }
+
   async function createTransaction(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setAdded(false);
 
-    if (tipo === "arriendo") {
-      if (!eventId || !deliveryDate || !returnDate) {
-        setError("Selecciona el evento y las fechas de entrega y devolución.");
-        return;
-      }
-      if (returnDate < deliveryDate) {
-        setError("La fecha de devolución no puede ser anterior a la entrega.");
-        return;
-      }
-      if (selectedEvent && (deliveryDate > selectedEvent.start_date || returnDate < selectedEvent.end_date)) {
-        setError("Las fechas deben cubrir el evento.");
-        return;
-      }
+    const validation = validateSelection();
+    if (validation) {
+      setError(validation);
+      return;
     }
 
     setLoading(true);
@@ -298,9 +337,33 @@ export function PurchaseForm({
                   </p>
                 )}
 
-                <Button type="submit" disabled={loading}>
-                  {loading ? "Creando solicitud…" : "Continuar con la transferencia"}
-                </Button>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <Button type="submit" disabled={loading}>
+                    {loading
+                      ? "Creando solicitud…"
+                      : "Continuar con la transferencia"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={addToCart}
+                    disabled={loading}
+                  >
+                    Agregar al carrito
+                  </Button>
+                </div>
+
+                {added && (
+                  <p className="rounded-xl border border-success/20 bg-success-soft px-4 py-3 text-sm text-success-foreground">
+                    Agregado al carrito.{" "}
+                    <Link
+                      href="/panel/carrito"
+                      className="font-semibold underline"
+                    >
+                      Ver carrito
+                    </Link>
+                  </p>
+                )}
               </form>
             ) : (
               <div className="space-y-5">

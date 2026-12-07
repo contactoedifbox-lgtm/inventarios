@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { CartProvider } from "@/components/cart-provider";
 import { PanelNav, type PanelNavItem } from "@/components/panel-nav";
 import { createClient } from "@/lib/supabase/server";
 import { initials } from "@/lib/utils";
@@ -14,6 +15,7 @@ function itemsForRole(
 ): PanelNavItem[] {
   const common: PanelNavItem[] = [
     { href: "/panel", label: "Inicio" },
+    { href: "/panel/carrito", label: "Carrito" },
     { href: "/panel/perfil", label: "Mi perfil" },
     { href: "/panel/notificaciones", label: "Notificaciones" },
     ...(status && status !== "validado"
@@ -105,7 +107,9 @@ export default async function PanelLayout({
         </div>
       </aside>
 
-      <div className="min-w-0">{children}</div>
+      <CartProvider userId={user.id}>
+        <div className="min-w-0">{children}</div>
+      </CartProvider>
     </div>
   );
 }

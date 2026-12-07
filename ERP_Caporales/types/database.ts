@@ -913,6 +913,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_transaction_group: {
+        Args: { p_cart_group_id: string; p_items: Json }
+        Returns: Json
+      }
       get_no_return_dossier: {
         Args: { p_transaction_id: string }
         Returns: Json

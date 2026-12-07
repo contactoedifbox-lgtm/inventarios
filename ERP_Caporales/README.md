@@ -79,5 +79,6 @@ npm run typecheck
 - Fases 0 a 7 implementadas como MVP: fundaciones, cuentas y KYC, eventos, trajes y catálogo, transacciones y comprobantes, comisiones, no devolución, calificaciones y notificaciones.
 - Fase 8 parcial: cabeceras de seguridad, compresión de imágenes en el cliente y documentos legales preliminares.
 - Contrato de cada transacción y expediente de no devolución imprimibles desde el panel; el navegador permite guardarlos como PDF.
-- Pendientes conocidos: MFA e invitación de superusuarios por correo, reasignación automática en conflictos de reprogramación y carrito multi-traje.
+- Carrito multi-traje: agrupa varias solicitudes y las crea de forma atómica; cada traje mantiene su transacción independiente con su propietario.
+- Pendientes conocidos: MFA e invitación de superusuarios por correo y reasignación automática en conflictos de reprogramación.
 - Ver `docs/plan-implementacion.md` e issues del repositorio.

@@ -224,6 +224,7 @@ Laterales: `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 - Eventos: solicitar, aprobar, rechazar, reprogramar, archivar.
 - Trajes: crear, editar, archivar, habilitar evento, fijar fecha de venta.
 - Transacciones: crear, subir comprobante, confirmar pago, rechazar pago, aprobar, rechazar, marcar entrega, confirmar devolución, cancelar, calificar.
+- Carrito: `create_transaction_group` crea varias transacciones bajo el mismo `cart_group_id` de forma atómica e idempotente; si un traje falla, no se crea ninguna.
 - No devolución: reportar, aplicar sanción, revertir sanción, generar expediente.
 - Comisiones: registrar, marcar pagada, anular, acreditar.
 - Administración: auditar, suspender, reactivar.
