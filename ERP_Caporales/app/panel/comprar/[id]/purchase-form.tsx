@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
 import { formatCLP, formatDate, formatDateRange } from "@/lib/utils";
 
@@ -142,14 +143,20 @@ export function PurchaseForm({
     setLoading(true);
 
     try {
-      const extension = proofFile.name.split(".").pop()?.toLowerCase() ?? "jpg";
+      const file = await compressImage(proofFile, {
+        maxDimension: 1600,
+        quality: 0.82,
+        maxBytes: 900_000,
+      });
+      const extension = file.name.split(".").pop()?.toLowerCase() ?? "webp";
       const path = `${transactionId}/proof-${Date.now()}.${extension}`;
 
       const { error: uploadError } = await supabase.storage
         .from("payment-proofs")
-        .upload(path, proofFile, {
-          contentType: proofFile.type,
+        .upload(path, file, {
+          contentType: file.type,
           upsert: false,
+          cacheControl: "3600",
         });
 
       if (uploadError) throw new Error(uploadError.message);

@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
 import { formatPhone, normalizePhone } from "@/lib/phone";
 import { formatRut, isValidRut } from "@/lib/rut";
@@ -101,12 +102,22 @@ export function OnboardingForm({
   const hasExistingImages = Boolean(identity?.front_path && identity?.back_path);
 
   async function uploadFile(file: File, side: "front" | "back") {
-    const extension = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+    const compressed = await compressImage(file, {
+      maxDimension: 1600,
+      quality: 0.85,
+      maxBytes: 900_000,
+    });
+    const extension =
+      compressed.name.split(".").pop()?.toLowerCase() ?? "webp";
     const path = `${userId}/${side}-${Date.now()}.${extension}`;
 
     const { data, error: uploadError } = await supabase.storage
       .from("identity-documents")
-      .upload(path, file, { contentType: file.type, upsert: false });
+      .upload(path, compressed, {
+        contentType: compressed.type,
+        upsert: false,
+        cacheControl: "3600",
+      });
 
     if (uploadError) {
       throw new Error(`No se pudo subir el carnet (${side}): ${uploadError.message}`);

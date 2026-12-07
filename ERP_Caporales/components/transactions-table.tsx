@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useImageViewer } from "@/components/image-viewer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
 import { formatCLP, formatDate } from "@/lib/utils";
 
@@ -112,12 +113,22 @@ function ProofUploader({
     setLoading(true);
 
     try {
-      const extension = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+      const compressed = await compressImage(file, {
+        maxDimension: 1600,
+        quality: 0.82,
+        maxBytes: 900_000,
+      });
+      const extension =
+        compressed.name.split(".").pop()?.toLowerCase() ?? "webp";
       const path = `${transactionId}/${mode}-${Date.now()}.${extension}`;
 
       const { error: uploadError } = await supabase.storage
         .from("payment-proofs")
-        .upload(path, file, { contentType: file.type, upsert: false });
+        .upload(path, compressed, {
+          contentType: compressed.type,
+          upsert: false,
+          cacheControl: "3600",
+        });
 
       if (uploadError) throw new Error(uploadError.message);
 

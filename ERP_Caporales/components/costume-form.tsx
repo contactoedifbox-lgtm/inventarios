@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
 import { publicImageUrl } from "@/lib/storage";
 
@@ -158,13 +159,21 @@ export function CostumeForm({
     const paths: string[] = [];
 
     for (let index = 0; index < newFiles.length; index += 1) {
-      const file = newFiles[index];
-      const extension = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+      const file = await compressImage(newFiles[index], {
+        maxDimension: 1600,
+        quality: 0.82,
+        maxBytes: 900_000,
+      });
+      const extension = file.name.split(".").pop()?.toLowerCase() ?? "webp";
       const path = `${userId}/${costumeId}/${Date.now()}-${index}.${extension}`;
 
       const { data, error: uploadError } = await supabase.storage
         .from("costume-images")
-        .upload(path, file, { contentType: file.type, upsert: false });
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false,
+          cacheControl: "31536000",
+        });
 
       if (uploadError) {
         throw new Error(`No se pudo subir la imagen: ${uploadError.message}`);
