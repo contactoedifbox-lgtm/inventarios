@@ -180,6 +180,10 @@ _Avoid_: Confiscación, castigo
 Estado de un **Arriendo** en el que el **Cliente** no devolvió el **Traje** dentro de las 72 horas posteriores a la **Fecha de devolución**; el **Cliente** queda bloqueado para nuevas transacciones, pierde todos sus **Abonos** vigentes y el **Propietario** recibe un **Expediente**. Si la **Devolución** ocurre después, el **Cliente** se desbloquea pero mantiene la pérdida. Un **Superusuario** puede revertir la sanción con auditoría; la reversión desbloquea al **Cliente** pero no restaura los abonos ni las transacciones canceladas.
 _Avoid_: No entregado, pérdida
 
+**Apelación de no devolución**:
+Solicitud del **Cliente** para que un **Superusuario** revise un reporte de **No devuelto**. Queda registrada con fecha y motivo, y notifica a los superusuarios; no suspende el plazo de 72 horas. Se resuelve con la reversión de la sanción o con su confirmación tácita.
+_Avoid_: Reclamo, recurso
+
 **Expediente**:
 Documento que recibe el **Propietario** cuando un **Arriendo** pasa a **No devuelto**, con los datos de la transacción, la identidad del **Cliente** y los comprobantes, para iniciar acciones legales.
 _Avoid_: Carpeta, informe

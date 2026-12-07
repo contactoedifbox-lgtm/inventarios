@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { LinkButton } from "@/components/ui/link-button";
 import { compressImage } from "@/lib/image-compression";
 import { createClient } from "@/lib/supabase/client";
-import { formatCLP, formatDate } from "@/lib/utils";
+import { formatCLP, formatDate, formatDateTime } from "@/lib/utils";
 
 export type TransactionPayment = {
   id: string;
@@ -40,6 +40,8 @@ export type TransactionRow = {
   no_return_reported_at: string | null;
   penalty_applied_at: string | null;
   penalty_reversed_at: string | null;
+  appeal_requested_at: string | null;
+  appeal_reason: string | null;
   rejection_reason: string | null;
   cancellation_reason: string | null;
   snapshot: unknown;
@@ -242,6 +244,15 @@ export function TransactionsTable({
     });
   }
 
+  async function appeal(row: TransactionRow) {
+    const reason = window.prompt("Motivo de la apelación");
+    if (!reason?.trim()) return;
+    await run(row, "request_no_return_appeal", {
+      p_transaction_id: row.id,
+      p_reason: reason.trim(),
+    });
+  }
+
   async function submitRating() {
     if (!rating) return;
     setError(null);
@@ -397,6 +408,12 @@ export function TransactionsTable({
                   Un superusuario revirtió la sanción por no devolución.
                 </p>
               )}
+              {row.appeal_requested_at && !row.penalty_reversed_at && (
+                <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-foreground">
+                  Apelación enviada el {formatDateTime(row.appeal_requested_at)}.
+                  Motivo: {row.appeal_reason}
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 <LinkButton
@@ -546,6 +563,19 @@ export function TransactionsTable({
                         </Button>
                       )}
                     </>
+                  )}
+                {role === "cliente" &&
+                  row.no_return_reported_at &&
+                  !row.penalty_reversed_at &&
+                  !row.appeal_requested_at && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => appeal(row)}
+                      disabled={busy === row.id}
+                    >
+                      Apelar sanción
+                    </Button>
                   )}
                 {activeStatuses.includes(row.status) && (
                   <Button size="sm" variant="outline" onClick={() => cancel(row)}>

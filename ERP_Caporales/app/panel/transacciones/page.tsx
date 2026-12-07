@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
-import { formatCLP, formatDate } from "@/lib/utils";
+import { formatCLP, formatDate, formatDateTime } from "@/lib/utils";
 import { ReversalAction } from "./reversal-actions";
 
 const statusLabels: Record<string, string> = {
@@ -57,7 +57,7 @@ export default async function AdminTransaccionesPage() {
     supabase
       .from("transactions")
       .select(
-        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,no_return_reported_at,penalty_applied_at,penalty_reversed_at,snapshot",
+        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,no_return_reported_at,penalty_applied_at,penalty_reversed_at,appeal_requested_at,appeal_reason,snapshot",
       )
       .order("created_at", { ascending: false })
       .limit(100),
@@ -112,6 +112,10 @@ export default async function AdminTransaccionesPage() {
                     <Badge tone={statusTones[transaction.status] ?? "neutral"}>
                       {statusLabels[transaction.status] ?? transaction.status}
                     </Badge>
+                    {transaction.appeal_requested_at &&
+                      !transaction.penalty_reversed_at && (
+                        <Badge tone="warning">Apelación pendiente</Badge>
+                      )}
                   </div>
                   <p className="text-sm text-muted">
                     Cliente: {names.get(transaction.client_id) ?? "—"} ·
@@ -131,6 +135,16 @@ export default async function AdminTransaccionesPage() {
                       </span>
                     )}
                   </div>
+                  {transaction.appeal_requested_at &&
+                    !transaction.penalty_reversed_at && (
+                      <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-foreground">
+                        Apelación del cliente: {transaction.appeal_reason}
+                        <span className="mt-1 block text-xs text-muted">
+                          Enviada el{" "}
+                          {formatDateTime(transaction.appeal_requested_at)}
+                        </span>
+                      </p>
+                    )}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <LinkButton
                       href={`/panel/arriendos/${transaction.id}/contrato`}

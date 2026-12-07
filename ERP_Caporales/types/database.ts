@@ -549,6 +549,8 @@ export type Database = {
       transactions: {
         Row: {
           abono_amount: number
+          appeal_reason: string | null
+          appeal_requested_at: string | null
           approved_at: string | null
           balance_amount: number
           cancellation_reason: string | null
@@ -586,6 +588,8 @@ export type Database = {
         }
         Insert: {
           abono_amount?: number
+          appeal_reason?: string | null
+          appeal_requested_at?: string | null
           approved_at?: string | null
           balance_amount?: number
           cancellation_reason?: string | null
@@ -623,6 +627,8 @@ export type Database = {
         }
         Update: {
           abono_amount?: number
+          appeal_reason?: string | null
+          appeal_requested_at?: string | null
           approved_at?: string | null
           balance_amount?: number
           cancellation_reason?: string | null
@@ -959,6 +965,10 @@ export type Database = {
         Returns: undefined
       }
       report_no_return: {
+        Args: { p_reason: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      request_no_return_appeal: {
         Args: { p_reason: string; p_transaction_id: string }
         Returns: undefined
       }

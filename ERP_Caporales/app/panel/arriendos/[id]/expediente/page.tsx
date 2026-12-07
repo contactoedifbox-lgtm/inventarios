@@ -40,6 +40,8 @@ type DossierTransaction = {
   penalty_applied_at: string | null;
   penalty_reversed_at: string | null;
   penalty_reversal_reason: string | null;
+  appeal_requested_at: string | null;
+  appeal_reason: string | null;
   cancellation_reason: string | null;
   snapshot: DossierSnapshot;
 };
@@ -270,6 +272,16 @@ export default async function ExpedientePage({
             {transaction.penalty_reversal_reason && (
               <InfoRow label="Motivo de la reversión">
                 {transaction.penalty_reversal_reason}
+              </InfoRow>
+            )}
+            <InfoRow label="Apelación del cliente">
+              {transaction.appeal_requested_at
+                ? formatDateTime(transaction.appeal_requested_at)
+                : "Sin apelación"}
+            </InfoRow>
+            {transaction.appeal_reason && (
+              <InfoRow label="Motivo de la apelación">
+                {transaction.appeal_reason}
               </InfoRow>
             )}
           </div>
