@@ -219,6 +219,7 @@ Laterales: `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 - Buckets: `costume-images` público; `identity-documents`, `payment-proofs` y `contracts` privados con URLs firmadas.
 - Toda escritura pasa por RPC; las tablas base no otorgan `INSERT`, `UPDATE` ni `DELETE` directos al cliente.
 - Las funciones de mantenimiento (expiración de transacciones, sanciones masivas y publicación de calificaciones) solo son ejecutables por `service_role`.
+- `is_superuser()` e `is_master()` exigen un factor TOTP verificado y una sesión `aal2`; un superusuario sin MFA no accede a datos ni RPC administrativos.
 - Las pruebas de RLS y RPC viven en `supabase/tests/rls_rpc.sql` y terminan en `ROLLBACK`.
 
 ## RPC principales

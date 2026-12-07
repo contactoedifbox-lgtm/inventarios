@@ -37,6 +37,20 @@ update public.profiles set status = 'validado', rut = '91000001-2' where id = '9
 update public.profiles set status = 'validado', role = 'superusuario', rut = '91000002-3' where id = '9b000000-0000-4000-8000-000000000003';
 update public.profiles set status = 'validado', rut = '91000003-4' where id = '9b000000-0000-4000-8000-000000000004';
 
+insert into auth.mfa_factors (
+  id, user_id, friendly_name, factor_type, status, created_at, updated_at,
+  secret
+) values (
+  '9b000000-0000-4000-8000-000000000090',
+  '9b000000-0000-4000-8000-000000000003',
+  'Prueba reasignación',
+  'totp',
+  'verified',
+  now(),
+  now(),
+  'JBSWY3DPEHPK3PXP'
+);
+
 insert into public.events (id, name, place, start_date, end_date, status, requested_by)
 values
   ('9b000000-0000-4000-8000-000000000010','Evento reasignación 1','Santiago',current_date + 30,current_date + 30,'aprobado','9b000000-0000-4000-8000-000000000003'),
@@ -177,7 +191,7 @@ insert into public.transaction_payments (
 set local role authenticated;
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public.update_event(
@@ -249,7 +263,7 @@ select public._test_assert(
 set local role authenticated;
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public.update_event(
@@ -317,7 +331,7 @@ select public._test_assert(
 set local role authenticated;
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9b000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public.update_event(

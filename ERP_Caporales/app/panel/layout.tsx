@@ -17,6 +17,7 @@ function itemsForRole(
     { href: "/panel", label: "Inicio" },
     { href: "/panel/carrito", label: "Carrito" },
     { href: "/panel/perfil", label: "Mi perfil" },
+    { href: "/mfa", label: "Seguridad" },
     { href: "/panel/notificaciones", label: "Notificaciones" },
     ...(status && status !== "validado"
       ? [{ href: "/panel/onboarding", label: "Completar datos" }]
@@ -73,6 +74,23 @@ export default async function PanelLayout({
     .select("first_name,last_name,role,status,is_master")
     .eq("id", user.id)
     .maybeSingle();
+
+  const [{ data: factorsData }, { data: aalData }] = await Promise.all([
+    supabase.auth.mfa.listFactors(),
+    supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+  ]);
+
+  const verifiedTotp = (factorsData?.totp ?? []).some(
+    (factor) => factor.status === "verified",
+  );
+  const currentLevel = aalData?.currentLevel ?? "aal1";
+  const requiresMfa =
+    (profile?.role === "superusuario" && !verifiedTotp) ||
+    (verifiedTotp && currentLevel !== "aal2");
+
+  if (requiresMfa) {
+    redirect("/mfa?next=/panel");
+  }
 
   const displayName =
     [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||

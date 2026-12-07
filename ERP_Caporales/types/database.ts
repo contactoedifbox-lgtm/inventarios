@@ -805,6 +805,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
+      has_mfa_enabled: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_master: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_owner_of: { Args: { p_costume_id: string }; Returns: boolean }
       is_superuser: { Args: Record<PropertyKey, never>; Returns: boolean }
@@ -958,6 +959,10 @@ export type Database = {
           p_scores: Json
           p_transaction_id: string
         }
+        Returns: undefined
+      }
+      register_mfa_enrollment: {
+        Args: { p_factor_id: string }
         Returns: undefined
       }
       reject_transaction: {

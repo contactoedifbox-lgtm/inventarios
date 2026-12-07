@@ -139,6 +139,76 @@ insert into public.costume_events (costume_id, event_id) values
     '9a000000-0000-4000-8000-000000000011'
   );
 
+-- 1.b MFA: sin factor no se opera; con factor se exige aal2.
+set local role authenticated;
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
+  true
+);
+select public._test_assert(
+  not public.has_mfa_enabled(),
+  'sin factor verificado no debe haber MFA'
+);
+select public._test_assert(
+  not public.is_superuser(),
+  'un superusuario sin factor no debe operar'
+);
+
+reset role;
+
+insert into auth.mfa_factors (
+  id, user_id, friendly_name, factor_type, status, created_at, updated_at,
+  secret
+) values (
+  '9a000000-0000-4000-8000-000000000090',
+  '9a000000-0000-4000-8000-000000000003',
+  'Prueba RLS',
+  'totp',
+  'verified',
+  now(),
+  now(),
+  'JBSWY3DPEHPK3PXP'
+);
+
+set local role authenticated;
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal1"}',
+  true
+);
+select public._test_assert(
+  public.has_mfa_enabled(),
+  'el factor verificado debe detectarse'
+);
+select public._test_assert(
+  not public.is_superuser(),
+  'con factor pero aal1 no debe operar'
+);
+
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
+  true
+);
+select public._test_assert(
+  public.is_superuser(),
+  'con factor y aal2 debe operar'
+);
+select public.register_mfa_enrollment(
+  '9a000000-0000-4000-8000-000000000090'
+);
+
+reset role;
+select public._test_assert(
+  (
+    select count(*) from public.admin_audit
+    where action = 'mfa_activado'
+      and actor_id = '9a000000-0000-4000-8000-000000000003'
+  ) = 1,
+  'el enrolamiento MFA debe quedar auditado'
+);
+
 -- 2. Permisos de tablas, RLS, políticas y buckets.
 select public._test_assert(
   not has_table_privilege('anon', 'public.profiles', 'select'),
@@ -439,7 +509,7 @@ select public._test_assert(
 
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public._test_assert(
@@ -602,7 +672,7 @@ select public._test_assert(
 
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public._test_assert(
@@ -642,7 +712,7 @@ $$;
 -- El superusuario revierte.
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public.reverse_no_return_penalty(
@@ -896,7 +966,7 @@ select public._test_assert(
 
 select set_config(
   'request.jwt.claims',
-  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated"}',
+  '{"sub":"9a000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
   true
 );
 select public._test_assert(
