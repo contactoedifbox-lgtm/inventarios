@@ -74,10 +74,15 @@ npm run start
 npm run typecheck
 ```
 
+## Pruebas
+
+- `npm run typecheck` y `npm run build` validan tipos y compilación.
+- RLS/RPC: ejecutar `supabase/tests/rls_rpc.sql` en el SQL Editor de Supabase. El script crea sus propios usuarios, trajes, eventos y transacciones, simula los roles cliente, propietario y superusuario, y termina en `ROLLBACK`: no deja datos ni funciones de prueba.
+
 ## Estado
 
 - Fases 0 a 7 implementadas como MVP: fundaciones, cuentas y KYC, eventos, trajes y catálogo, transacciones y comprobantes, comisiones, no devolución, calificaciones y notificaciones.
-- Fase 8 parcial: cabeceras de seguridad, compresión de imágenes en el cliente y documentos legales preliminares.
+- Fase 8 parcial: CSP y cabeceras de seguridad, compresión de imágenes en el cliente, pruebas de RLS/RPC y documentos legales preliminares.
 - Contrato de cada transacción y expediente de no devolución imprimibles desde el panel; el navegador permite guardarlos como PDF.
 - Carrito multi-traje: agrupa varias solicitudes y las crea de forma atómica; cada traje mantiene su transacción independiente con su propietario.
 - Apelación del cliente y reversión de la sanción por no devolución por superusuario, con motivo, auditoría, notificaciones y desbloqueo condicionado.

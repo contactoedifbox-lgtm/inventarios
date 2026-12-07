@@ -218,6 +218,8 @@ Laterales: `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 - `profiles`, `identity_documents`, `payout_accounts`, `transactions`, `transaction_payments`, `commission_debts`, `ratings` y `admin_audit` cerrados a `anon`.
 - Buckets: `costume-images` público; `identity-documents`, `payment-proofs` y `contracts` privados con URLs firmadas.
 - Toda escritura pasa por RPC; las tablas base no otorgan `INSERT`, `UPDATE` ni `DELETE` directos al cliente.
+- Las funciones de mantenimiento (expiración de transacciones, sanciones masivas y publicación de calificaciones) solo son ejecutables por `service_role`.
+- Las pruebas de RLS y RPC viven en `supabase/tests/rls_rpc.sql` y terminan en `ROLLBACK`.
 
 ## RPC principales
 
