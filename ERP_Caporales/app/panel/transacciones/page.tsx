@@ -97,6 +97,7 @@ export default async function AdminTransaccionesPage() {
             const snapshot = (transaction.snapshot ?? {}) as {
               costume?: { grouping?: string };
               event?: { name?: string } | null;
+              reassignment?: unknown;
             };
 
             return (
@@ -116,6 +117,9 @@ export default async function AdminTransaccionesPage() {
                       !transaction.penalty_reversed_at && (
                         <Badge tone="warning">Apelación pendiente</Badge>
                       )}
+                    {Boolean(snapshot.reassignment) && (
+                      <Badge tone="warning">Reasignado</Badge>
+                    )}
                   </div>
                   <p className="text-sm text-muted">
                     Cliente: {names.get(transaction.client_id) ?? "—"} ·

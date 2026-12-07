@@ -27,6 +27,7 @@ const typeLabels: Record<string, string> = {
   transaccion_aprobada: "Transacción aprobada",
   transaccion_rechazada: "Transacción rechazada",
   transaccion_cancelada: "Transacción cancelada",
+  transaccion_reasignada: "Transacción reasignada",
   transaccion_expirada: "Transacción expirada",
   transaccion_entregada: "Transacción entregada",
   transaccion_completada: "Transacción completada",

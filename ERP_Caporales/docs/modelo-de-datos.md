@@ -196,7 +196,7 @@ Laterales: `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 
 - El superusuario cambia las fechas con motivo, vista de impacto y auditoría.
 - Los arriendos asociados se desplazan por el mismo delta; las partes pueden cancelar sin retención dentro de 72 horas.
-- En conflictos, prevalece el arriendo con fechas originales; luego el de menos modificaciones; luego el aprobado primero. Antes de cancelar, se intenta reasignar a otro traje disponible de la misma ficha y talla.
+- En conflictos, prevalece el arriendo con fechas originales; luego el de menos modificaciones; luego el aprobado primero. Antes de cancelar, se reasigna a otro traje del mismo propietario con la misma ficha, talla y accesorios, habilitado para el evento y libre en las fechas desplazadas. Solo se reasignan transacciones no entregadas. Si no hay reemplazo, se cancela, se libera el traje y se rechazan los pagos pendientes.
 - Una venta prevalece sobre un arriendo desplazado que choque con su fecha de entrega.
 
 ### Ediciones

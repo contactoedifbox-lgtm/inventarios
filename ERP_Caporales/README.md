@@ -78,6 +78,7 @@ npm run typecheck
 
 - `npm run typecheck` y `npm run build` validan tipos y compilación.
 - RLS/RPC: ejecutar `supabase/tests/rls_rpc.sql` en el SQL Editor de Supabase. El script crea sus propios usuarios, trajes, eventos y transacciones, simula los roles cliente, propietario y superusuario, y termina en `ROLLBACK`: no deja datos ni funciones de prueba.
+- Reasignación: ejecutar `supabase/tests/event_reassignment.sql` en el SQL Editor. Cubre conflicto con reemplazo, conflicto sin reemplazo y conflicto con fecha de venta; también termina en `ROLLBACK`.
 
 ## Estado
 
@@ -86,5 +87,6 @@ npm run typecheck
 - Contrato de cada transacción y expediente de no devolución imprimibles desde el panel; el navegador permite guardarlos como PDF.
 - Carrito multi-traje: agrupa varias solicitudes y las crea de forma atómica; cada traje mantiene su transacción independiente con su propietario.
 - Apelación del cliente y reversión de la sanción por no devolución por superusuario, con motivo, auditoría, notificaciones y desbloqueo condicionado.
-- Pendientes conocidos: MFA e invitación de superusuarios por correo y reasignación automática en conflictos de reprogramación.
+- Reasignación automática de arriendos a otro traje equivalente al reprogramar un evento; si no hay reemplazo, se cancela y se libera el traje.
+- Pendientes conocidos: MFA e invitación de superusuarios por correo.
 - Ver `docs/plan-implementacion.md` e issues del repositorio.

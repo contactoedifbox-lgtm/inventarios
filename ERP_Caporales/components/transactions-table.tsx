@@ -81,15 +81,21 @@ const statusTones: Record<
 
 function snapshotData(snapshot: unknown) {
   if (!snapshot || typeof snapshot !== "object") {
-    return { grouping: "Traje", event: null as string | null };
+    return {
+      grouping: "Traje",
+      event: null as string | null,
+      reassigned: false,
+    };
   }
   const data = snapshot as {
     costume?: { grouping?: string; category?: string };
     event?: { name?: string } | null;
+    reassignment?: unknown;
   };
   return {
     grouping: data.costume?.grouping ?? "Traje",
     event: data.event?.name ?? null,
+    reassigned: Boolean(data.reassignment),
   };
 }
 
@@ -340,6 +346,7 @@ export function TransactionsTable({
                     {row.penalty_reversed_at && (
                       <Badge tone="success">Sanción revertida</Badge>
                     )}
+                    {data.reassigned && <Badge tone="warning">Reasignado</Badge>}
                     <Badge tone="neutral">
                       {role === "cliente" ? "Cliente" : "Propietario"}
                     </Badge>
