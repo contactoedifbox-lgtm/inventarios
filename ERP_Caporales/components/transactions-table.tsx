@@ -39,6 +39,7 @@ export type TransactionRow = {
   completed_at: string | null;
   no_return_reported_at: string | null;
   penalty_applied_at: string | null;
+  penalty_reversed_at: string | null;
   rejection_reason: string | null;
   cancellation_reason: string | null;
   snapshot: unknown;
@@ -325,6 +326,9 @@ export function TransactionsTable({
                     <Badge tone={statusTones[row.status] ?? "neutral"}>
                       {statusLabels[row.status] ?? row.status}
                     </Badge>
+                    {row.penalty_reversed_at && (
+                      <Badge tone="success">Sanción revertida</Badge>
+                    )}
                     <Badge tone="neutral">
                       {role === "cliente" ? "Cliente" : "Propietario"}
                     </Badge>
@@ -386,6 +390,11 @@ export function TransactionsTable({
               {row.cancellation_reason && (
                 <p className="rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground">
                   Cancelación: {row.cancellation_reason}
+                </p>
+              )}
+              {row.penalty_reversed_at && (
+                <p className="rounded-xl border border-success/20 bg-success-soft px-4 py-3 text-sm text-success-foreground">
+                  Un superusuario revirtió la sanción por no devolución.
                 </p>
               )}
 

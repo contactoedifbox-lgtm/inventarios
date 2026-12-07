@@ -177,7 +177,7 @@ Sanción que sufre el **Cliente** cuando un **Arriendo** pasa a **No devuelto** 
 _Avoid_: Confiscación, castigo
 
 **No devuelto**:
-Estado de un **Arriendo** en el que el **Cliente** no devolvió el **Traje** dentro de las 72 horas posteriores a la **Fecha de devolución**; el **Cliente** queda bloqueado para nuevas transacciones, pierde todos sus **Abonos** vigentes y el **Propietario** recibe un **Expediente**. Si la **Devolución** ocurre después, el **Cliente** se desbloquea pero mantiene la pérdida.
+Estado de un **Arriendo** en el que el **Cliente** no devolvió el **Traje** dentro de las 72 horas posteriores a la **Fecha de devolución**; el **Cliente** queda bloqueado para nuevas transacciones, pierde todos sus **Abonos** vigentes y el **Propietario** recibe un **Expediente**. Si la **Devolución** ocurre después, el **Cliente** se desbloquea pero mantiene la pérdida. Un **Superusuario** puede revertir la sanción con auditoría; la reversión desbloquea al **Cliente** pero no restaura los abonos ni las transacciones canceladas.
 _Avoid_: No entregado, pérdida
 
 **Expediente**:

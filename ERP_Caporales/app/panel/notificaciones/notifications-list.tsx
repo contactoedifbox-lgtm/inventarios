@@ -35,6 +35,7 @@ const typeLabels: Record<string, string> = {
   venta_recibida: "Venta recibida",
   no_devolucion_reportada: "No devolución reportada",
   sancion_no_devolucion: "Sanción por no devolución",
+  sancion_revertida: "Sanción por no devolución revertida",
 };
 
 const fieldLabels: Record<string, string> = {

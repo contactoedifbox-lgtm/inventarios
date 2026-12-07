@@ -38,6 +38,8 @@ type DossierTransaction = {
   no_return_reported_at: string | null;
   no_return_notified_at: string | null;
   penalty_applied_at: string | null;
+  penalty_reversed_at: string | null;
+  penalty_reversal_reason: string | null;
   cancellation_reason: string | null;
   snapshot: DossierSnapshot;
 };
@@ -260,6 +262,16 @@ export default async function ExpedientePage({
             <InfoRow label="Sanción aplicada el">
               {formatDateTime(transaction.penalty_applied_at)}
             </InfoRow>
+            <InfoRow label="Sanción revertida el">
+              {transaction.penalty_reversed_at
+                ? formatDateTime(transaction.penalty_reversed_at)
+                : "No revertida"}
+            </InfoRow>
+            {transaction.penalty_reversal_reason && (
+              <InfoRow label="Motivo de la reversión">
+                {transaction.penalty_reversal_reason}
+              </InfoRow>
+            )}
           </div>
         </section>
 

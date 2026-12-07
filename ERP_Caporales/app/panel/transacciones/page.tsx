@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/link-button";
 import { createClient } from "@/lib/supabase/server";
 import { formatCLP, formatDate } from "@/lib/utils";
+import { ReversalAction } from "./reversal-actions";
 
 const statusLabels: Record<string, string> = {
   solicitada: "Solicitada",
@@ -56,7 +57,7 @@ export default async function AdminTransaccionesPage() {
     supabase
       .from("transactions")
       .select(
-        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,no_return_reported_at,snapshot",
+        "id,kind,modality,client_id,owner_id,status,total_amount,balance_amount,delivery_date,return_date,created_at,completed_at,no_return_reported_at,penalty_applied_at,penalty_reversed_at,snapshot",
       )
       .order("created_at", { ascending: false })
       .limit(100),
@@ -124,6 +125,11 @@ export default async function AdminTransaccionesPage() {
                     {transaction.completed_at && (
                       <span>Completada: {formatDate(transaction.completed_at)}</span>
                     )}
+                    {transaction.penalty_applied_at && (
+                      <span>
+                        Sanción aplicada: {formatDate(transaction.penalty_applied_at)}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <LinkButton
@@ -141,6 +147,15 @@ export default async function AdminTransaccionesPage() {
                       >
                         Expediente
                       </LinkButton>
+                    )}
+                    {transaction.no_return_reported_at &&
+                      !transaction.penalty_reversed_at && (
+                        <ReversalAction transactionId={transaction.id} />
+                      )}
+                    {transaction.penalty_reversed_at && (
+                      <span className="inline-flex items-center rounded-full border border-success/20 bg-success-soft px-3 py-1 text-xs font-semibold text-success-foreground">
+                        Sanción revertida
+                      </span>
                     )}
                   </div>
                 </CardContent>

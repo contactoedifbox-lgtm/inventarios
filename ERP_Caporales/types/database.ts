@@ -573,6 +573,9 @@ export type Database = {
           original_return_date: string | null
           owner_id: string
           penalty_applied_at: string | null
+          penalty_reversal_reason: string | null
+          penalty_reversed_at: string | null
+          penalty_reversed_by: string | null
           rejection_reason: string | null
           return_date: string | null
           returned_at: string | null
@@ -607,6 +610,9 @@ export type Database = {
           original_return_date?: string | null
           owner_id: string
           penalty_applied_at?: string | null
+          penalty_reversal_reason?: string | null
+          penalty_reversed_at?: string | null
+          penalty_reversed_by?: string | null
           rejection_reason?: string | null
           return_date?: string | null
           returned_at?: string | null
@@ -641,6 +647,9 @@ export type Database = {
           original_return_date?: string | null
           owner_id?: string
           penalty_applied_at?: string | null
+          penalty_reversal_reason?: string | null
+          penalty_reversed_at?: string | null
+          penalty_reversed_by?: string | null
           rejection_reason?: string | null
           return_date?: string | null
           returned_at?: string | null
@@ -950,6 +959,10 @@ export type Database = {
         Returns: undefined
       }
       report_no_return: {
+        Args: { p_reason: string; p_transaction_id: string }
+        Returns: undefined
+      }
+      reverse_no_return_penalty: {
         Args: { p_reason: string; p_transaction_id: string }
         Returns: undefined
       }

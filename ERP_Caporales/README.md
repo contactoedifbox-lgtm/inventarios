@@ -80,5 +80,6 @@ npm run typecheck
 - Fase 8 parcial: cabeceras de seguridad, compresión de imágenes en el cliente y documentos legales preliminares.
 - Contrato de cada transacción y expediente de no devolución imprimibles desde el panel; el navegador permite guardarlos como PDF.
 - Carrito multi-traje: agrupa varias solicitudes y las crea de forma atómica; cada traje mantiene su transacción independiente con su propietario.
+- Reversión de la sanción por no devolución por superusuario, con motivo, auditoría, notificaciones y desbloqueo condicionado.
 - Pendientes conocidos: MFA e invitación de superusuarios por correo y reasignación automática en conflictos de reprogramación.
 - Ver `docs/plan-implementacion.md` e issues del repositorio.

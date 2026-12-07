@@ -17,7 +17,7 @@ export async function TransactionsSection({
   let query = supabase
     .from("transactions")
     .select(
-      "id,kind,modality,client_id,owner_id,status,total_amount,abono_amount,balance_amount,delivery_date,return_date,created_at,approved_at,delivered_at,returned_at,completed_at,no_return_reported_at,penalty_applied_at,rejection_reason,cancellation_reason,snapshot",
+      "id,kind,modality,client_id,owner_id,status,total_amount,abono_amount,balance_amount,delivery_date,return_date,created_at,approved_at,delivered_at,returned_at,completed_at,no_return_reported_at,penalty_applied_at,penalty_reversed_at,rejection_reason,cancellation_reason,snapshot",
     )
     .order("created_at", { ascending: false });
 

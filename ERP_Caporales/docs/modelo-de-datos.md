@@ -188,7 +188,7 @@ Laterales: `rechazada`, `cancelada`, `expirada`, `no_devuelto`.
 - El propietario marca `no_devuelto` inmediatamente después de la fecha pactada, con notas y evidencia.
 - El cliente tiene 72 horas para devolver; si no lo hace, queda bloqueado, se cancelan sus solicitudes pendientes y pierde todos sus abonos vigentes de arriendos y ventas.
 - Cada propietario retiene el abono de su transacción; el propietario del traje no devuelto recibe un expediente.
-- La sanción se aplica automáticamente a las 72 horas; un superusuario puede revertirla con auditoría.
+- La sanción se aplica automáticamente a las 72 horas; un superusuario puede revertirla con motivo y auditoría. La reversión desbloquea al cliente, impide la sanción si aún no se aplicó y no restaura abonos ni transacciones canceladas.
 - Si el cliente devuelve después, se desbloquea pero mantiene la pérdida.
 
 ### Reprogramación de evento
