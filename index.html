@@ -3,62 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐾 Portal - Sistema de Inventario Veterinaria</title>
+    <title>Portal de Aplicaciones</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #3b82f6;
             --success: #10b981;
             --warning: #f59e0b;
-            --danger: #ef4444;
-            --premium: #8b5cf6;
             --info: #06b6d4;
+            --petra: #C83779;
+            --gastos: #0ea5e9;
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
             min-height: 100vh;
             padding: 20px;
             color: #1e293b;
         }
-        
-        .container { 
-            max-width: 1400px; 
-            margin: 0 auto; 
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
             padding: 20px;
         }
-        
+
         header {
             text-align: center;
             margin-bottom: 40px;
-            padding: 30px;
+            padding: 40px 30px;
             background: white;
             border-radius: 15px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
-        
-        h1 { 
-            font-size: 2.5rem; 
+
+        h1 {
+            font-size: 2.5rem;
             color: #1e293b;
             margin-bottom: 10px;
         }
-        
+
+        h1 i { color: var(--primary); }
+
         .subtitle {
             color: #64748b;
             font-size: 1.1rem;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
         }
-        
+
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 25px;
             margin-bottom: 40px;
         }
-        
+
         .project-card {
             background: white;
             border-radius: 15px;
@@ -66,78 +69,65 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             transition: all 0.3s ease;
             border-top: 5px solid var(--primary);
-            position: relative;
-            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        
+
         .project-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
-        
-        .project-card.original {
-            border-top-color: var(--success);
-        }
-        
-        .project-card.mejoras {
-            border-top-color: var(--premium);
-        }
-        
-        .project-card.mejoras2 {
-            border-top-color: var(--info);
-        }
-        
-        .project-card.trajes {
-            border-top-color: var(--danger);
-        }
-        
+
+        .petra { border-top-color: var(--petra); }
+        .gastos { border-top-color: var(--gastos); }
+
         .card-header {
             display: flex;
             align-items: center;
             gap: 15px;
             margin-bottom: 20px;
         }
-        
+
         .card-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 10px;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
             color: white;
+            flex-shrink: 0;
         }
-        
-        .original .card-icon { background: var(--success); }
-        .mejoras .card-icon { background: var(--premium); }
-        .mejoras2 .card-icon { background: var(--info); }
-        .trajes .card-icon { background: var(--danger); }
-        
+
+        .petra .card-icon { background: var(--petra); }
+        .gastos .card-icon { background: var(--gastos); }
+
         .card-title {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 600;
             color: #1e293b;
         }
-        
+
         .card-subtitle {
             color: #64748b;
             font-size: 0.9rem;
+            margin-top: 2px;
         }
-        
+
         .features {
             list-style: none;
-            margin: 20px 0;
-            padding: 0;
+            margin: 15px 0 20px;
+            flex: 1;
         }
-        
+
         .features li {
-            padding: 8px 0;
-            padding-left: 25px;
+            padding: 6px 0 6px 24px;
             position: relative;
             color: #475569;
+            font-size: 0.95rem;
         }
-        
+
         .features li:before {
             content: "✓";
             position: absolute;
@@ -145,369 +135,163 @@
             color: var(--success);
             font-weight: bold;
         }
-        
+
+        .note {
+            background: #f8fafc;
+            border-left: 4px solid var(--info);
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .note.warn {
+            background: #fffbeb;
+            border-left-color: var(--warning);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .badge-live { background: #d1fae5; color: #047857; }
+        .badge-tg { background: #e0f2fe; color: #0369a1; }
+
         .btn-group {
             display: flex;
             gap: 10px;
-            margin-top: 25px;
             flex-wrap: wrap;
+            margin-top: auto;
         }
-        
+
         .btn {
-            padding: 12px 24px;
+            padding: 12px 20px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 500;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            transition: all 0.3s;
+            transition: all 0.25s;
             border: 2px solid transparent;
         }
-        
+
         .btn-primary {
-            background: var(--primary);
             color: white;
             flex: 1;
-            justify-content: center;
         }
-        
+
+        .petra .btn-primary { background: var(--petra); }
+        .gastos .btn-primary { background: var(--gastos); }
+
         .btn-primary:hover {
-            background: #2563eb;
+            filter: brightness(0.9);
             transform: translateY(-2px);
         }
-        
+
         .btn-outline {
-            background: transparent;
             color: var(--primary);
+            border-color: #cbd5e1;
+            background: white;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
             border-color: var(--primary);
         }
-        
-        .btn-outline:hover {
-            background: #eff6ff;
-        }
-        
-        .badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-        
-        .badge-success {
-            background: #d1fae5;
-            color: var(--success);
-        }
-        
-        .badge-premium {
-            background: #f3e8ff;
-            color: var(--premium);
-        }
-        
-        .badge-info {
-            background: #cffafe;
-            color: var(--info);
-        }
-        
-        .badge-danger {
-            background: #fee2e2;
-            color: var(--danger);
-        }
-        
+
         footer {
             text-align: center;
-            margin-top: 50px;
-            padding: 20px;
+            margin-top: 20px;
+            padding: 25px;
             color: #64748b;
             border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
         }
-        
-        .warning-box {
-            background: #fffbeb;
-            border-left: 4px solid #f59e0b;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
         }
-        
-        .info-box {
-            background: #ecfeff;
-            border-left: 4px solid var(--info);
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-        }
-        
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.9rem; }
+            .project-card { padding: 24px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-paw"></i> Sistema de Inventario Veterinaria</h1>
-            <p class="subtitle">Portal central para gestionar todas las versiones del sistema de inventario y ventas para clínicas veterinarias</p>
+            <h1><i class="fas fa-layer-group"></i> Portal de Aplicaciones</h1>
+            <p class="subtitle">Accesos directos a las aplicaciones activas. Selecciona una para abrirla.</p>
         </header>
-        
+
         <div class="projects-grid">
-            <!-- TARJETA VERSIÓN ORIGINAL -->
-            <div class="project-card original">
+            <!-- Petrasur -->
+            <article class="project-card petra">
                 <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-warehouse"></i>
-                    </div>
+                    <div class="card-icon"><i class="fas fa-building"></i></div>
                     <div>
-                        <h2 class="card-title">Versión Original</h2>
-                        <p class="card-subtitle">Sistema básico probado y estable</p>
+                        <h2 class="card-title">Petrasur <span class="badge badge-live">ACTIVA</span></h2>
+                        <p class="card-subtitle">Sitio corporativo · Concrete Blanket</p>
                     </div>
                 </div>
-                
-                <p><strong>Base de datos:</strong> Tablas originales (inventario, ventas)</p>
-                
                 <ul class="features">
-                    <li>Gestión completa de inventario</li>
-                    <li>Registro de ventas con descuentos</li>
-                    <li>Reporte de encargos pendientes</li>
-                    <li>Funcionamiento offline</li>
-                    <li>Exportación a Excel</li>
-                    <li>Búsqueda en tiempo real</li>
+                    <li>Producto y aplicaciones</li>
+                    <li>Galería de obras</li>
+                    <li>Documentación técnica</li>
+                    <li>Contacto y cotización</li>
                 </ul>
-                
-                <div class="warning-box">
-                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Importante:</strong> Usa vistas originales (vista_inventario_cliente, vista_ventas_cliente)</p>
-                </div>
-                
                 <div class="btn-group">
-                    <a href="original/index.html" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i> Abrir Sistema Original
+                    <a class="btn btn-primary" href="Petra/index.html">
+                        <i class="fas fa-globe"></i> Abrir Petrasur
                     </a>
                 </div>
-            </div>
-            
-            <!-- TARJETA VERSIÓN MEJORAS -->
-            <div class="project-card mejoras">
+            </article>
+
+            <!-- Registro de Gastos -->
+            <article class="project-card gastos">
                 <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-star"></i>
-                    </div>
+                    <div class="card-icon"><i class="fas fa-camera"></i></div>
                     <div>
-                        <h2 class="card-title">Versión Mejoras <span class="badge badge-premium">RECOMENDADO</span></h2>
-                        <p class="card-subtitle">Sistema mejorado con correcciones</p>
+                        <h2 class="card-title">Registro de Gastos <span class="badge badge-tg">TELEGRAM</span></h2>
+                        <p class="card-subtitle">WebApp de OCR de boletas</p>
                     </div>
                 </div>
-                
-                <p><strong>Base de datos:</strong> Tablas de mejoras (inventario_mejoras, ventas_mejoras)</p>
-                
                 <ul class="features">
-                    <li><strong>TODAS las funciones de la versión original</strong></li>
-                    <li><strong>CORREGIDO:</strong> Columna "descuento" incluida en ventas</li>
-                    <li><strong>CORREGIDO:</strong> Función RPC acepta parámetro de descuento</li>
-                    <li>Tablas separadas para pruebas</li>
-                    <li>Funciones RPC actualizadas</li>
-                    <li>Mejor manejo de errores</li>
+                    <li>Foto de la boleta o factura</li>
+                    <li>OCR automático de monto y fecha</li>
+                    <li>Registro por empresa y obra</li>
+                    <li>Respaldo en Google Sheets y Drive</li>
                 </ul>
-                
+                <div class="note warn">
+                    <i class="fas fa-info-circle"></i> Esta aplicación debe abrirse <strong>desde el bot de Telegram</strong>. En un navegador normal no podrá autenticarse.
+                </div>
                 <div class="btn-group">
-                    <a href="mejoras/index.html" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i> Abrir Sistema Mejoras
+                    <a class="btn btn-primary" href="nueva-app/index.html">
+                        <i class="fas fa-paper-plane"></i> Abrir WebApp
                     </a>
                 </div>
-            </div>
-            
-            <!-- TARJETA VERSIÓN MEJORAS2 -->
-            <div class="project-card mejoras2">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <div>
-                        <h2 class="card-title">Versión Mejoras2 <span class="badge badge-info">NUEVO</span></h2>
-                        <p class="card-subtitle">Versión avanzada con características adicionales</p>
-                    </div>
-                </div>
-                
-                <p><strong>Base de datos:</strong> Tablas optimizadas (inventario_mejoras2, ventas_mejoras2)</p>
-                
-                <ul class="features">
-                    <li><strong>Correcciones de las versiones anteriores</strong></li>
-                    <li><strong>MEJORADO:</strong> Interfaz de usuario optimizada</li>
-                    <li><strong>MEJORADO:</strong> Rendimiento y velocidad</li>
-                    <li>Gráficos y estadísticas avanzadas</li>
-                    <li>Alertas automáticas de stock bajo</li>
-                    <li>Exportación a PDF y Excel mejorada</li>
-                    <li>Historial completo de cambios</li>
-                </ul>
-                
-                <div class="info-box">
-                    <p><i class="fas fa-lightbulb"></i> <strong>Características exclusivas:</strong> Incluye mejoras de UI/UX y funcionalidades adicionales.</p>
-                </div>
-                
-                <div class="btn-group">
-                    <a href="mejoras2/index.html" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i> Abrir Sistema Mejoras2
-                    </a>
-                </div>
-            </div>
-            
-            <!-- TARJETA TRAJES_SG -->
-            <div class="project-card trajes">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-tshirt"></i>
-                    </div>
-                    <div>
-                        <h2 class="card-title">Trajes SG <span class="badge badge-danger">PRÓXIMAMENTE</span></h2>
-                        <p class="card-subtitle">Sistema de gestión de trajes</p>
-                    </div>
-                </div>
-                
-                <p><strong>Proyecto:</strong> Gestión y catálogo de trajes</p>
-                
-                <ul class="features">
-                    <li>Catálogo completo de trajes</li>
-                    <li>Gestión de inventario especializado</li>
-                    <li>Interfaz adaptada para el sector</li>
-                    <li>Seguimiento de pedidos</li>
-                    <li>Control de tallas y modelos</li>
-                    <li>Reportes personalizados</li>
-                </ul>
-                
-                <div class="info-box">
-                    <p><i class="fas fa-lightbulb"></i> <strong>En desarrollo:</strong> Sistema independiente para la gestión especializada de trajes.</p>
-                </div>
-                
-                <div class="btn-group">
-                    <a href="trajes_sg/index.html" class="btn btn-primary" style="pointer-events: none; opacity: 0.6;">
-                        <i class="fas fa-clock"></i> Próximamente
-                    </a>
-                </div>
-            </div>
-
-            <!-- TARJETA CAPORALES SAN GABRIEL (NUEVA) -->
-            <div class="project-card" style="border-top-color: #d62828;">
-                <div class="card-header">
-                    <div class="card-icon" style="background: #d62828;">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div>
-                        <h2 class="card-title">Caporales San Gabriel <span class="badge" style="background: #fef2f2; color: #d62828;">NUEVO</span></h2>
-                        <p class="card-subtitle">Plataforma de Arriendo y Venta de Trajes</p>
-                    </div>
-                </div>
-                
-                <p><strong>Stack:</strong> Next.js 14 + Supabase + Tailwind CSS</p>
-                
-                <ul class="features">
-                    <li>Registro con foto de carnet y aprobación manual</li>
-                    <li>Catálogo de trajes para arriendo y venta</li>
-                    <li>Límites de arriendo por evento</li>
-                    <li>Comprobantes de pago</li>
-                    <li>Panel de administración con auditoría</li>
-                    <li>Emails transaccionales automáticos</li>
-                </ul>
-                
-                <div class="info-box" style="background: #fef2f2; border-left-color: #d62828;">
-                    <p><i class="fas fa-globe"></i> <strong>App Web Full Stack:</strong> Desplegada en Vercel. Código fuente en GitHub.</p>
-                </div>
-                
-                <div class="btn-group">
-                    <a href="https://github.com/contactoedifbox-lgtm/inventarios/tree/main/Trajes_SG_V2" class="btn btn-primary" style="background: #d62828;">
-                        <i class="fab fa-github"></i> Ver Código Fuente
-                    </a>
-                </div>
-            </div>
-
-            <!-- TARJETA SNAKE 3D (JUEGO) -->
-            <div class="project-card" style="border-top-color: #2ee6a6;">
-                <div class="card-header">
-                    <div class="card-icon" style="background: #2ee6a6;">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <div>
-                        <h2 class="card-title">Snake 3D <span class="badge" style="background: #d1fae5; color: #0f766e;">JUEGO</span></h2>
-                        <p class="card-subtitle">Juego clásico Snake en 3D</p>
-                    </div>
-                </div>
-
-                <p><strong>Stack:</strong> Three.js (CDN) + HTML/CSS/JS estático</p>
-
-                <ul class="features">
-                    <li>Serpiente y tablero renderizados en 3D</li>
-                    <li>Controles con flechas/WASD y táctiles</li>
-                    <li>Récord guardado en el navegador</li>
-                    <li>Diseño responsive para móvil y escritorio</li>
-                    <li>Sin instalación ni compilación</li>
-                </ul>
-
-                <div class="info-box" style="background: #ecfdf5; border-left-color: #2ee6a6;">
-                    <p><i class="fas fa-gamepad"></i> <strong>Juego web:</strong> Publicado con GitHub Pages. ¡A jugar!</p>
-                </div>
-
-                <div class="btn-group">
-                    <a href="Snake3D/index.html" class="btn btn-primary" style="background: #2ee6a6; color: #04140d;">
-                        <i class="fas fa-play"></i> Jugar Snake 3D
-                    </a>
-                </div>
-            </div>
-
-            <!-- TARJETA LANKAPETS v2.0 -->
-            <div class="project-card" style="border-top-color: #177E89;">
-                <div class="card-header">
-                    <div class="card-icon" style="background: #177E89;">
-                        <i class="fas fa-paw"></i>
-                    </div>
-                    <div>
-                        <h2 class="card-title">LankaPets v2.0 <span class="badge" style="background: #e6f4f6; color: #177E89;">ERP</span></h2>
-                        <p class="card-subtitle">ERP de gestión veterinaria con agenda y reserva online</p>
-                    </div>
-                </div>
-
-                <p><strong>Stack:</strong> Vite + React + TypeScript + Tailwind + Supabase</p>
-
-                <ul class="features">
-                    <li>Dashboard con métricas, alertas de stock y ranking de productos</li>
-                    <li>Inventario con costos, márgenes y reserva de productos</li>
-                    <li>Ventas con devoluciones (reingreso o pérdida) y exportación a Excel</li>
-                    <li>Clientes y mascotas, profesionales con horario semanal</li>
-                    <li>Agenda con bloques por profesional y reserva pública con Turnstile</li>
-                    <li>Roles maestro, vendedor y cliente con RLS estricto</li>
-                </ul>
-
-                <div class="info-box" style="background: #e6f4f6; border-left-color: #177E89;">
-                    <p><i class="fas fa-shield-alt"></i> <strong>Seguridad:</strong> Row Level Security, permisos por rol y funciones RPC endurecidas.</p>
-                </div>
-
-                <div class="btn-group">
-                    <a href="RCP_Veterinaria/index.html" class="btn btn-primary" style="background: #177E89;">
-                        <i class="fas fa-rocket"></i> Abrir LankaPets
-                    </a>
-                    <a href="https://github.com/contactoedifbox-lgtm/inventarios/tree/main/RCP_Veterinaria" class="btn btn-primary" style="background: #C83779;">
-                        <i class="fab fa-github"></i> Código Fuente
-                    </a>
-                </div>
-            </div>
+            </article>
         </div>
-        
-        <div class="warning-box">
-            <h3><i class="fas fa-info-circle"></i> Instrucciones de uso</h3>
-            <p><strong>Credenciales de prueba para todas las versiones:</strong></p>
-            <p>Usuario: <code>cliente@ejemplo.com</code> | Contraseña: <code>TuClave!</code></p>
-            <p style="margin-top: 10px;"><strong>Nota:</strong> Cada versión trabaja con tablas diferentes en Supabase. Asegúrate de tener creadas las vistas y funciones correspondientes para cada versión.</p>
-        </div>
-        
+
         <footer>
-            <p>Sistema desarrollado para gestión veterinaria | Desplegado con GitHub Pages</p>
-            <p style="margin-top: 10px; font-size: 0.9rem;">
-                <i class="fab fa-github"></i> Repositorio: inventarios | Versiones: Original, Mejoras, Mejoras2, Trajes SG, Caporales San Gabriel, Snake 3D y LankaPets v2.0
+            <p>Portal de aplicaciones · Publicado con GitHub Pages</p>
+            <p style="margin-top: 8px;">
+                <a href="https://github.com/contactoedifbox-lgtm/inventarios" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> Repositorio inventarios
+                </a>
             </p>
         </footer>
     </div>
