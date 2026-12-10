@@ -10,7 +10,21 @@
 
 # Configuración con secretos por aplicación
 nueva-app/config.js
-Trajes_SG_V2/.env.local
+
+# Llaves y credenciales (nunca deben entrar al repo)
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+*.credentials.json
+credentials*.json
+secrets*.json
+*service-account*.json
 
 # ============================================================================
 #  Sistema operativo / editores
@@ -35,4 +49,4 @@ yarn-debug.log*
 yarn-error.log*
 
 # Supabase CLI temp
-RCP_Veterinaria/supabase/.temp/
+**/supabase/.temp/

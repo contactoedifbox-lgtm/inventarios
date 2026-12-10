@@ -3,28 +3,25 @@
  *  Plantilla de configuración — nueva-app (Telegram WebApp "Registro de Gastos")
  * ============================================================================
  *
- *  Este archivo SÍ se versiona en git y NO debe contener secretos.
+ *  Este archivo se versiona y NO contiene secretos. Las URLs de n8n son
+ *  públicas: la autenticación real la hace n8n validando el initData firmado
+ *  por Telegram con el token del bot (que vive solo en el servidor).
  *
- *  Cómo usarlo:
- *    1. Copia este archivo como  config.js  en esta misma carpeta.
- *    2. Rellena las URLs reales de los webhooks de n8n.
- *    3. config.js está en .gitignore, por lo que NUNCA se subirá al repositorio.
+ *  Uso local:
+ *    cp nueva-app/config.example.js nueva-app/config.js
+ *    # edita las dos URLs
  *
- *  En producción (GitHub Pages) el archivo config.js se genera automáticamente
- *  desde los "Repository secrets" mediante el workflow
- *  .github/workflows/deploy-nueva-app.yml. Ver nueva-app/README.md.
+ *  config.js está en .gitignore. En GitHub Pages se genera desde las
+ *  Repository variables (Settings → Secrets and variables → Actions → Variables):
+ *    NUEVA_APP_OCR_URL
+ *    NUEVA_APP_GUARDAR_URL
  * ============================================================================
  */
 
 window.APP_CONFIG = {
-  // Webhook n8n que recibe la imagen del documento y devuelve el OCR (tipo, monto, fecha, obras)
-  WEBHOOK_OCR_URL: 'https://TU-HOST-N8N/webhook/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
+  // Webhook de n8n que recibe la foto y devuelve los datos del OCR.
+  OCR_URL: 'https://TU-HOST-N8N/webhook/ocr-gastos',
 
-  // Webhook n8n que guarda el gasto definitivo
-  WEBHOOK_GUARDAR_URL: 'https://TU-HOST-N8N/webhook/Ingreso_Gasto',
-
-  // (Opcional, recomendado) Token compartido para autenticar las llamadas.
-  // Si se define, se envía en la cabecera "X-Webhook-Token".
-  // Debe coincidir con la autenticación configurada en el nodo Webhook de n8n.
-  WEBHOOK_AUTH_TOKEN: ''
+  // Webhook de n8n que guarda el gasto definitivo.
+  GUARDAR_URL: 'https://TU-HOST-N8N/webhook/guardar-gasto'
 };
