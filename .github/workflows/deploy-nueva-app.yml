@@ -41,37 +41,32 @@ jobs:
           VITE_BASE_PATH: /inventarios/RCP_Veterinaria/
         run: npm run build
 
-      - name: Generar nueva-app/config.js desde los secretos
+      - name: Generar nueva-app/config.js (URLs públicas de n8n)
         env:
-          N8N_WEBHOOK_OCR_URL: ${{ secrets.N8N_WEBHOOK_OCR_URL }}
-          N8N_WEBHOOK_GUARDAR_URL: ${{ secrets.N8N_WEBHOOK_GUARDAR_URL }}
-          N8N_WEBHOOK_AUTH_TOKEN: ${{ secrets.N8N_WEBHOOK_AUTH_TOKEN }}
+          OCR_URL: ${{ vars.NUEVA_APP_OCR_URL }}
+          GUARDAR_URL: ${{ vars.NUEVA_APP_GUARDAR_URL }}
         run: |
-          if [ -z "$N8N_WEBHOOK_OCR_URL" ] || [ -z "$N8N_WEBHOOK_GUARDAR_URL" ]; then
-            echo "::warning::Faltan los secretos N8N_WEBHOOK_OCR_URL y/o N8N_WEBHOOK_GUARDAR_URL."
+          if [ -z "$OCR_URL" ] || [ -z "$GUARDAR_URL" ]; then
+            echo "::warning::Faltan las variables NUEVA_APP_OCR_URL y/o NUEVA_APP_GUARDAR_URL."
           fi
           {
             echo "window.APP_CONFIG = {"
-            echo "  WEBHOOK_OCR_URL: \"${N8N_WEBHOOK_OCR_URL}\","
-            echo "  WEBHOOK_GUARDAR_URL: \"${N8N_WEBHOOK_GUARDAR_URL}\","
-            echo "  WEBHOOK_AUTH_TOKEN: \"${N8N_WEBHOOK_AUTH_TOKEN}\""
+            echo "  OCR_URL: \"${OCR_URL}\","
+            echo "  GUARDAR_URL: \"${GUARDAR_URL}\""
             echo "};"
           } > nueva-app/config.js
 
       - name: Ensamblar sitio para Pages
         run: |
-          mkdir -p staging
+          # Solo se publican activos estáticos. config.js solo contiene URLs
+          # públicas: la autenticación la hace n8n validando el initData.
+          mkdir -p staging/nueva-app staging/Petra staging/RCP_Veterinaria
+          cp index.html staging/
           rsync -a \
-            --exclude '.git' \
             --exclude 'node_modules' \
-            --exclude 'RCP_Veterinaria/node_modules' \
-            --exclude 'RCP_Veterinaria/src' \
-            --exclude 'RCP_Veterinaria/supabase' \
-            --exclude 'RCP_Veterinaria/tests' \
-            --exclude 'RCP_Veterinaria/plans' \
-            --exclude 'RCP_Veterinaria/dist' \
-            ./ staging/
-          mkdir -p staging/RCP_Veterinaria
+            --exclude 'n8n' \
+            nueva-app/ staging/nueva-app/
+          rsync -a Petra/ staging/Petra/
           cp -r RCP_Veterinaria/dist/. staging/RCP_Veterinaria/
 
       - name: Configurar Pages
