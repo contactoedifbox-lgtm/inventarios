@@ -11,6 +11,7 @@
             --success: #10b981;
             --warning: #f59e0b;
             --info: #06b6d4;
+            --erp: #d62828;
             --petra: #C83779;
             --gastos: #0ea5e9;
         }
@@ -78,6 +79,7 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
         }
 
+        .erp { border-top-color: var(--erp); }
         .petra { border-top-color: var(--petra); }
         .gastos { border-top-color: var(--gastos); }
 
@@ -100,6 +102,7 @@
             flex-shrink: 0;
         }
 
+        .erp .card-icon { background: var(--erp); }
         .petra .card-icon { background: var(--petra); }
         .gastos .card-icon { background: var(--gastos); }
 
@@ -189,6 +192,7 @@
             flex: 1;
         }
 
+        .erp .btn-primary { background: var(--erp); }
         .petra .btn-primary { background: var(--petra); }
         .gastos .btn-primary { background: var(--gastos); }
 
@@ -238,6 +242,31 @@
         </header>
 
         <div class="projects-grid">
+            <!-- ERP Caporales -->
+            <article class="project-card erp">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-shirt"></i></div>
+                    <div>
+                        <h2 class="card-title">ERP Caporales <span class="badge badge-live">ACTIVA</span></h2>
+                        <p class="card-subtitle">Marketplace de arriendo y venta de trajes</p>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Catálogo de trajes y stock</li>
+                    <li>Eventos y asignaciones</li>
+                    <li>Arriendos, pagos y devoluciones</li>
+                    <li>Roles, RLS y MFA</li>
+                </ul>
+                <div class="btn-group">
+                    <a class="btn btn-primary" href="https://erp-caporales.vercel.app/" target="_blank" rel="noopener">
+                        <i class="fas fa-external-link-alt"></i> Abrir ERP Caporales
+                    </a>
+                    <a class="btn btn-outline" href="https://github.com/contactoedifbox-lgtm/inventarios/tree/main/ERP_Caporales" target="_blank" rel="noopener">
+                        <i class="fab fa-github"></i> Código
+                    </a>
+                </div>
+            </article>
+
             <!-- Petrasur -->
             <article class="project-card petra">
                 <div class="card-header">
